@@ -39,7 +39,8 @@
 .skip-link {
   position: absolute;
   left: 0;
-  top: -40px;
+  top: 0;
+  transform: translateY(-120%);        /* fully hidden; -40px left a sliver showing */
   background: var(--heading);
   color: #fff !important;
   padding: 8px 14px;
@@ -50,7 +51,7 @@
   transition: top 0.2s ease;
 }
 .skip-link:focus {
-  top: 0;
+  transform: none;
   outline: none;
   text-decoration: none;
 }
@@ -1882,7 +1883,9 @@ dd {
   border-color: #1e293b;
 }
 
-[data-theme="dark"] .section-card {
+/* Only the tinted feature boxes get a dark panel; plain sections have no
+   padding, so a background on them made text touch the panel edge. */
+[data-theme="dark"] .section-card.is-feature {
   background: var(--panel);
   border-color: var(--border);
 }
@@ -2204,4 +2207,25 @@ body {
     transition: none !important;
   }
   #scroll-progress { display: none; }
+}
+
+/* ===== Framed page =========================================================
+   On wide screens each page sits in one white box (banner, nav, content and
+   footer) on a soft grey backdrop, like a classic academic site. CSS only:
+   <html> is the backdrop and <body> is the box. Below 1280px the box would
+   squeeze Bootstrap's 1170px container, so narrower screens stay full-width. */
+:root { --page-outer: #e6e8eb; }
+[data-theme="dark"] { --page-outer: #070b14; }
+
+@media (min-width: 1280px) {
+  html { background: var(--page-outer); }
+  body,
+  [data-theme="dark"] body {
+    max-width: 1240px;
+    margin: 32px auto;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="dark"] body {
+    box-shadow: 0 0 0 1px var(--border-soft), 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
 }
