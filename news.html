@@ -112,10 +112,10 @@
          box-shadow: var(--shadow-md);
       }
 
-      /* Mobile: collapse to single column; images flow below the body */
+      /* On mobile, keep the text and photos within one column. */
       @media (max-width: 767px) {
          .news-entry.has-thumbnail {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
          }
          .news-entry.has-thumbnail .news-images {
             grid-column: 1;
@@ -123,10 +123,14 @@
             flex-direction: row;
             margin-top: 0.75rem;
          }
+         .news-images a {
+            max-width: 100%;
+         }
          .news-images img {
             width: auto;
-            max-width: none;
-            height: 110px;
+            max-width: 100%;
+            height: auto;
+            max-height: 110px;
          }
       }
    </style>

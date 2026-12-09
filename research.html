@@ -32,7 +32,7 @@
    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
-   <link rel="stylesheet" href="css/main.css?v=framed-1">
+   <link rel="stylesheet" href="css/main.css?v=project-index-1">
    <link rel="preload" as="image" href="img/banner-research.jpg" fetchpriority="high">
 
    <script>
@@ -62,6 +62,15 @@
             and reinforcement-learning controllers for vibration mitigation and real-time hybrid simulation.
          </p>
 
+         <nav class="research-project-nav" aria-label="Research projects">
+            <a href="#proj-invshmdiff">Ground motion identification</a>
+            <a href="#proj-deeponet">Full-field DeepONet</a>
+            <a href="#proj-multifidelity">Multi-fidelity shock response</a>
+            <a href="#proj-mems">Wireless sensor denoising</a>
+            <a href="#proj-footbridge">Footbridge vibration control</a>
+            <a href="#proj-rths">Real-time hybrid simulation</a>
+         </nav>
+
          <div id="projects">
 
             <!-- InvSHMDiff: ground motion identification from sparse structural sensing -->
@@ -73,6 +82,29 @@
                   <li>Virtual sensing</li>
                </ul>
 
+               <div class="project-copy">
+                  <p class="project-problem">
+                     Ground motion is often unmeasured, while structural monitoring networks provide only sparse
+                     and sometimes noisy acceleration records. Recovering the excitation from those responses is
+                     an ill-posed inverse problem, especially when entire sensor channels are unavailable.
+                  </p>
+
+                  <p class="project-method">
+                     InvSHMDiff combines a Vision Transformer sensor encoder with a conditional diffusion model
+                     to generate plausible ground-acceleration histories from incomplete bridge responses.
+                     On a simulated cable-stayed bridge, mean R² exceeds 99.79% with half of the 26 sensors missing.
+                     The model also reconstructs 76 recorded earthquake inputs from simulated bridge responses;
+                     its excitation ensembles provide relative uncertainty indicators and support virtual sensing
+                     through a calibrated forward model. The study is published in
+                     <em>Advanced Engineering Informatics</em>, vol.&nbsp;77, article&nbsp;105330 (2027).
+                  </p>
+                  <ul class="project-links">
+                     <li><a href="https://doi.org/10.1016/j.aei.2026.105330" target="_blank" rel="noopener noreferrer">Journal paper</a></li>
+                     <li><a href="files/InvSHMDiff-poster.pdf" target="_blank" rel="noopener noreferrer">Poster (PDF)</a></li>
+                     <li><a href="img/invshmdiff-method.png?v=2" target="_blank" rel="noopener noreferrer">Method diagram</a></li>
+                  </ul>
+               </div>
+
                <!-- Same clickable-poster presentation as the full-field Extended DeepONet study -->
                <figure class="project-figure">
                   <a class="project-figure-link" href="files/InvSHMDiff-poster.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the full InvSHMDiff research poster as a PDF">
@@ -80,24 +112,6 @@
                   </a>
                   <figcaption>InvSHMDiff research poster. Select the image to read the full-resolution PDF.</figcaption>
                </figure>
-
-               <p class="project-problem">
-                  Ground motion is often unmeasured, while structural monitoring networks provide only sparse
-                  and sometimes noisy acceleration records. Recovering the excitation from those responses is
-                  an ill-posed inverse problem, especially when entire sensor channels are unavailable.
-               </p>
-
-               <p class="project-method">
-                  InvSHMDiff combines a Vision Transformer sensor encoder with a conditional diffusion model
-                  to generate plausible ground-acceleration histories from incomplete bridge responses.
-                  On a simulated cable-stayed bridge, mean R² exceeds 99.79% with half of the 26 sensors missing.
-                  The model also reconstructs 76 recorded earthquake inputs from simulated bridge responses;
-                  its excitation ensembles provide relative uncertainty indicators and support virtual sensing
-                  through a calibrated forward model. The study is published in
-                  <em>Advanced Engineering Informatics</em>, vol.&nbsp;77, article&nbsp;105330 (2027). See the
-                  <a href="https://doi.org/10.1016/j.aei.2026.105330" target="_blank" rel="noopener noreferrer">published paper</a> and the
-                  <a href="img/invshmdiff-method.png?v=2" target="_blank" rel="noopener noreferrer">full method diagram</a>.
-               </p>
             </article>
 
             <!-- Neural-operator surrogates for cable-stayed bridges -->
@@ -109,6 +123,27 @@
                   <li>Structural dynamics</li>
                </ul>
 
+               <div class="project-copy">
+                  <p class="project-problem">
+                     High-fidelity finite-element simulations resolve full-field bridge dynamics, but their cost
+                     limits design iteration, uncertainty quantification, and real-time decision support. Conventional
+                     surrogates often reduce the response to a few scalar quantities, losing spatial information that
+                     is important for engineering interpretation.
+                  </p>
+
+                  <p class="project-method">
+                     We developed a <em>spatio-temporal full-field Extended DeepONet</em> that predicts multiple
+                     dynamical fields in a single forward pass while preserving correlations among spatial outputs.
+                     Across three DeepONet variants evaluated on a cable-stayed bridge model, the full-field model
+                     provides the best accuracy and lowest inference cost. The study has been accepted in the
+                     ASCE <em>Journal of Computing in Civil Engineering</em> (2026).
+                  </p>
+                  <ul class="project-links">
+                     <li><a href="https://arxiv.org/abs/2506.11761" target="_blank" rel="noopener noreferrer">arXiv preprint</a></li>
+                     <li><a href="img/upr_sai_poster.png" target="_blank" rel="noopener noreferrer">Bridge research poster</a></li>
+                  </ul>
+               </div>
+
                <!-- Poster presented at the UPR–ND Winter School for Scientific AI -->
                <figure class="project-figure">
                   <a class="project-figure-link" href="img/upr_sai_poster.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size research poster">
@@ -116,22 +151,6 @@
                   </a>
                   <figcaption>Research poster presenting the full-field Extended DeepONet and its cable-stayed bridge application.</figcaption>
                </figure>
-
-               <p class="project-problem">
-                  High-fidelity finite-element simulations resolve full-field bridge dynamics, but their cost
-                  limits design iteration, uncertainty quantification, and real-time decision support. Conventional
-                  surrogates often reduce the response to a few scalar quantities, losing spatial information that
-                  is important for engineering interpretation.
-               </p>
-
-               <p class="project-method">
-                  We developed a <em>spatio-temporal full-field Extended DeepONet</em> that predicts multiple
-                  dynamical fields in a single forward pass while preserving correlations among spatial outputs.
-                  Across three DeepONet variants evaluated on a cable-stayed bridge model, the full-field model
-                  provides the best accuracy and lowest inference cost. The study has been accepted in the
-                  ASCE <em>Journal of Computing in Civil Engineering</em> (2026) and is available as an
-                  <a href="https://arxiv.org/abs/2506.11761" target="_blank" rel="noopener noreferrer">arXiv preprint</a>.
-               </p>
             </article>
 
             <!-- Multi-fidelity shock prediction for ship structures -->
@@ -143,25 +162,30 @@
                   <li>Shock dynamics</li>
                </ul>
 
+               <div class="project-copy">
+                  <p class="project-problem">
+                     High-fidelity shock simulations of shipboard structures capture whipping and resonant
+                     response, but their cost rules out the parameter sweeps that designers need. Low-fidelity
+                     models are cheap but systematically miss those dynamics, so naïvely substituting them is unsafe.
+                  </p>
+
+                  <p class="project-method">
+                     We characterize the discrepancy between low- and high-fidelity shock models under impulsive
+                     loading, then learn a residual correction with Deep Operator Networks (DeepONets) and recurrent
+                     architectures (RNN, LSTM, GRU). Combining transfer learning with residual learning, the
+                     resulting multi-fidelity surrogate inherits the speed of the low-fidelity model while recovering
+                     the accuracy of the expensive one. The work is documented in an Office of Naval Research
+                     technical report.
+                  </p>
+                  <ul class="project-links">
+                     <li><a href="publication.html#pub-multifidelity">Technical report citation</a></li>
+                  </ul>
+               </div>
+
                <figure class="project-figure">
                   <img src="img/deeponet.png" alt="DeepONet architecture for multi-fidelity shock-response surrogate" width="393" height="267" loading="lazy">
                   <figcaption>DeepONet residual model for multi-fidelity shock prediction.</figcaption>
                </figure>
-
-               <p class="project-problem">
-                  High-fidelity shock simulations of shipboard structures capture whipping and resonant
-                  response, but their cost rules out the parameter sweeps that designers need. Low-fidelity
-                  models are cheap but systematically miss those dynamics, so naïvely substituting them is unsafe.
-               </p>
-
-               <p class="project-method">
-                  We characterize the discrepancy between low- and high-fidelity shock models under impulsive
-                  loading, then learn a residual correction with Deep Operator Networks (DeepONets) and recurrent
-                  architectures (RNN, LSTM, GRU). Combining transfer learning with residual learning, the
-                  resulting multi-fidelity surrogate inherits the speed of the low-fidelity model while recovering
-                  the accuracy of the expensive one. The work is documented in an Office of Naval Research
-                  technical report.
-               </p>
                <!-- Auxiliary GRU figure preserved for later use:
                <img src="img/gru.png" alt="GRU recurrent neural network for residual modeling"> -->
             </article>
@@ -175,24 +199,29 @@
                   <li>Generative denoising</li>
                </ul>
 
+               <div class="project-copy">
+                  <p class="project-problem">
+                     Wireless MEMS accelerometers are the workhorse of low-cost infrastructure monitoring,
+                     but their low-frequency noise floor obscures the modal signatures and subtle defect signals
+                     that engineers actually need to detect.
+                  </p>
+
+                  <p class="project-method">
+                     We calibrate MEMS accelerometers against reference sensors, then train a Generative Adversarial
+                     Network to denoise the low-frequency response, comparing against empirical mode decomposition
+                     and wavelet baselines. A LabVIEW-based host environment supports durability testing
+                     (temperature, salt-spray) and field deployment, including synchronized hardware on tunnel
+                     diagnosis vehicles for hidden-defect inspection.
+                  </p>
+                  <ul class="project-links">
+                     <li><a href="https://cdn.asce.org/asce-conferences/emi-conference.org/s3fs-public/inline-files/Book%20of%20Abstracts%20W-Z_EMI-PMC%202024.pdf?VersionId=1rfNm_Gmx.lDhY6cYB3FJ.ZhBpugzHpW#page=59" target="_blank" rel="noopener noreferrer">Conference abstract (PDF)</a></li>
+                  </ul>
+               </div>
+
                <figure class="project-figure">
                   <img src="img/mems.jpg" alt="MEMS accelerometer module used in the wireless sensing study" width="582" height="363" loading="lazy">
                   <figcaption>MEMS accelerometer module used in the GAN-based denoising study.</figcaption>
                </figure>
-
-               <p class="project-problem">
-                  Wireless MEMS accelerometers are the workhorse of low-cost infrastructure monitoring,
-                  but their low-frequency noise floor obscures the modal signatures and subtle defect signals
-                  that engineers actually need to detect.
-               </p>
-
-               <p class="project-method">
-                  We calibrate MEMS accelerometers against reference sensors, then train a Generative Adversarial
-                  Network to denoise the low-frequency response, comparing against empirical mode decomposition
-                  and wavelet baselines. A LabVIEW-based host environment supports durability testing
-                  (temperature, salt-spray) and field deployment, including synchronized hardware on tunnel
-                  diagnosis vehicles for hidden-defect inspection.
-               </p>
                <!-- Companion field-deployment figure available:
                <img src="img/sensor.jpg" alt="Wireless sensor deployment"> -->
             </article>
@@ -206,24 +235,29 @@
                   <li>Semi-active TMD</li>
                </ul>
 
+               <div class="project-copy">
+                  <p class="project-problem">
+                     Slender pedestrian footbridges are vulnerable to human-induced vibrations that violate
+                     serviceability limits. Conventional passive tuned mass dampers cannot adapt to crowd density,
+                     gait variability, or human–structure feedback, leaving residual response under realistic loading.
+                  </p>
+
+                  <p class="project-method">
+                     We build a coupled model of bridge, pedestrian, and semi-active tuned mass damper (STMD), then
+                     train a TD3 agent to control the STMD under both periodic and stochastic pedestrian loading.
+                     The study reports the influence of key hyperparameters (learning rate, discount factor) on
+                     closed-loop performance and proposes a general scheme for RL-based STMD control of pedestrian
+                     bridges.
+                  </p>
+                  <ul class="project-links">
+                     <li><a href="img/bridge_rl_control.png" target="_blank" rel="noopener noreferrer">Control diagram</a></li>
+                  </ul>
+               </div>
+
                <figure class="project-figure">
                   <img src="img/bridge_rl_control.png" alt="Reinforcement-learning vibration-control scheme for a pedestrian footbridge with semi-active TMD" width="643" height="531" loading="lazy">
                   <figcaption>RL-based vibration-control loop for the bridge–pedestrian–STMD system.</figcaption>
                </figure>
-
-               <p class="project-problem">
-                  Slender pedestrian footbridges are vulnerable to human-induced vibrations that violate
-                  serviceability limits. Conventional passive tuned mass dampers cannot adapt to crowd density,
-                  gait variability, or human–structure feedback, leaving residual response under realistic loading.
-               </p>
-
-               <p class="project-method">
-                  We build a coupled model of bridge, pedestrian, and semi-active tuned mass damper (STMD), then
-                  train a TD3 agent to control the STMD under both periodic and stochastic pedestrian loading.
-                  The study reports the influence of key hyperparameters (learning rate, discount factor) on
-                  closed-loop performance and proposes a general scheme for RL-based STMD control of pedestrian
-                  bridges.
-               </p>
             </article>
 
             <!-- RL controller for real-time hybrid simulation -->
@@ -234,6 +268,28 @@
                   <li>DDPG</li>
                   <li>Feedforward compensation</li>
                </ul>
+
+               <div class="project-copy">
+                  <p class="project-problem">
+                     Real-time hybrid simulation (RTHS) of structures under wave and earthquake loading is limited
+                     by servo-hydraulic time delay and tracking error, especially in worst-case loading where
+                     delay-induced phase lag can destabilize the test. Model-based controllers compensate only
+                     partially and depend on accurate plant identification.
+                  </p>
+
+                  <p class="project-method">
+                     We built a Simulink digital twin of an underwater shaking-table system and validated it against
+                     physical experiments. In vertical-motion tests at a water depth of 2&nbsp;m, adding DDPG to
+                     model-based feedforward control reduced the normalized RMS and peak displacement tracking
+                     errors by up to 6.54 and 7.52 percentage points, respectively. In a separate RTHS benchmark,
+                     DDPG with feedforward compensation yielded a maximum perturbation of 3.28%, compared with
+                     5.88% for PI control and 10.57% for feedforward compensation alone.
+                  </p>
+                  <ul class="project-links">
+                     <li><a href="https://pubs.cstam.org.cn/data/article/em/preview/pdf/2022-0145.pdf" target="_blank" rel="noopener noreferrer">Shaking-table paper (PDF)</a></li>
+                     <li><a href="https://doi.org/10.1002/stc.3035" target="_blank" rel="noopener noreferrer">RTHS benchmark paper</a></li>
+                  </ul>
+               </div>
 
                <div class="project-figure project-figure-stack" role="group" aria-label="Real-time hybrid simulation system and control architecture">
                   <figure class="project-figure-item">
@@ -250,27 +306,11 @@
                      <figcaption>DDPG + feedforward control architecture for the RTHS transfer system.</figcaption>
                   </figure>
                </div>
-
-               <p class="project-problem">
-                  Real-time hybrid simulation (RTHS) of structures under wave and earthquake loading is limited
-                  by servo-hydraulic time delay and tracking error, especially in worst-case loading where
-                  delay-induced phase lag can destabilize the test. Model-based controllers compensate only
-                  partially and depend on accurate plant identification.
-               </p>
-
-               <p class="project-method">
-                  We built a Simulink digital twin of an underwater shaking-table system and validated it against
-                  physical experiments. In vertical-motion tests at a water depth of 2&nbsp;m, adding DDPG to
-                  model-based feedforward control reduced the normalized RMS and peak displacement tracking
-                  errors by up to 6.54 and 7.52 percentage points, respectively. In a separate RTHS benchmark,
-                  DDPG with feedforward compensation yielded a maximum perturbation of 3.28%, compared with
-                  5.88% for PI control and 10.57% for feedforward compensation alone.
-               </p>
             </article>
 
          </div>
 
-         <p class="muted-note">For the underlying papers and links, see the <a href="publication.html">publications</a> page.</p>
+         <p class="muted-note"><a href="publication.html">All publications</a></p>
       </section>
 
    </div>
