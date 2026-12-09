@@ -2212,20 +2212,41 @@ body {
 /* ===== Framed page =========================================================
    On wide screens each page sits in one white box (banner, nav, content and
    footer) on a soft grey backdrop, like a classic academic site. CSS only:
-   <html> is the backdrop and <body> is the box. Below 1280px the box would
-   squeeze Bootstrap's 1170px container, so narrower screens stay full-width. */
+   <html> is the backdrop and <body> is the box.
+   Sized after the UCSD SHM site (shm.ucsd.edu): a 1030px box with a 960px
+   content column and a 35px top gap. Type is scaled down by the same ~0.85
+   ratio as the box (root 16px -> 14px), so every rem-based size follows. */
 :root { --page-outer: #e6e8eb; }
 [data-theme="dark"] { --page-outer: #070b14; }
 
-@media (min-width: 1280px) {
-  html { background: var(--page-outer); }
+@media (min-width: 1100px) {
+  html {
+    background: var(--page-outer);
+    font-size: 14px;
+  }
   body,
   [data-theme="dark"] body {
-    max-width: 1240px;
-    margin: 32px auto;
+    max-width: 1030px;
+    margin: 35px auto;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 10px 30px rgba(15, 23, 42, 0.08);
   }
   [data-theme="dark"] body {
     box-shadow: 0 0 0 1px var(--border-soft), 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  /* 960px content column inside the box (Bootstrap adds 15px gutters). */
+  .container,
+  body.wide-page .container {
+    width: auto;
+    max-width: 990px;
+  }
+  /* Banner: 4:1 of a 1030px box is ~258px, close to the reference header + slider. */
+  #image-band { max-height: 260px; }
+  .navbar-inverse .navbar-nav > li > a {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .navbar-brand {
+    padding-top: 11px !important;
+    padding-bottom: 11px !important;
   }
 }
