@@ -54,7 +54,7 @@
       <section class="section-card">
          <h1>Research</h1>
          <p>
-            Jichuan's research sits at the intersection of <strong>structural dynamics</strong>,
+            My research sits at the intersection of <strong>structural dynamics</strong>,
             <strong>scientific machine learning</strong>, and <strong>structural health monitoring</strong>.
             Recurring threads include neural-operator surrogates for full-field response prediction,
             conditional diffusion for identifying unmeasured excitations from sparse sensors,
@@ -259,11 +259,12 @@
                </p>
 
                <p class="project-method">
-                  We build a Simulink digital twin of an underwater shaking-table system and validate it against
-                  physical experiments. A DDPG controller trained against this twin reduces worst-case time
-                  delay by 6.54% and tracking error by 7.52% relative to a model-based controller (and by
-                  123.48% / 89.95% relative to no compensation). Adding feedforward compensation to DDPG yields
-                  3.28% maximum perturbation versus 5.88% (PI) and 10.57% (FF only) on a benchmark RTHS problem.
+                  We built a Simulink digital twin of an underwater shaking-table system and validated it against
+                  physical experiments. In vertical-motion tests at a water depth of 2&nbsp;m, adding DDPG to
+                  model-based feedforward control reduced the normalized RMS and peak displacement tracking
+                  errors by up to 6.54 and 7.52 percentage points, respectively. In a separate RTHS benchmark,
+                  DDPG with feedforward compensation yielded a maximum perturbation of 3.28%, compared with
+                  5.88% for PI control and 10.57% for feedforward compensation alone.
                </p>
             </article>
 
