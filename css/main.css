@@ -2229,3 +2229,49 @@ body {
     box-shadow: 0 0 0 1px var(--border-soft), 0 10px 30px rgba(0, 0, 0, 0.5);
   }
 }
+
+
+/* ===== Compact framed academic layout (December 2026) =====================
+   Preserve the one-box-per-page design, but reduce its apparent scale at
+   100% browser zoom. Restrict these changes to desktop so that mobile text
+   and touch targets retain their existing accessible dimensions. */
+@media (min-width: 992px) {
+  html { font-size: 15px; }
+  body { font-size: 1rem; line-height: 1.6; }
+  p, table, tr, td, ul, li, blockquote, nav, a, footer, dl, dt, dd {
+    font-size: 1rem;
+  }
+  p { line-height: 1.6; margin-bottom: 1.2rem; }
+  h1 { font-size: 2rem; margin-bottom: 1.1rem; }
+  h2 { font-size: 1.45rem; margin-bottom: 0.85rem !important; }
+  h3 { font-size: 1.2rem; }
+  .lede { font-size: 1.04rem; }
+  .section-card { margin-bottom: 2rem; }
+  .section-card + .section-card { padding-top: 1.6rem; }
+  .section-card.is-feature { padding: 1.5rem 1.8rem; }
+  .priority-cards { gap: 1.15rem; }
+  .priority-img { aspect-ratio: 16 / 10; }
+  .news-card-img { aspect-ratio: 16 / 10; }
+  .news-cards { gap: 0.9rem; }
+  .vision-figure { margin-top: 1.25rem; }
+  .spacer-div-3 { height: 1.1rem !important; }
+  #image-band { aspect-ratio: 5 / 1; }
+  .about-sidebar img.img-thumbnail { max-width: 240px; }
+}
+
+@media (min-width: 992px) {
+  .container,
+  body.wide-page .container { width: auto; max-width: 1000px; }
+}
+
+@media (min-width: 1280px) {
+  body,
+  [data-theme="dark"] body {
+    width: calc(100% - 64px);
+    max-width: 1100px;
+    margin: 28px auto;
+  }
+}
+
+/* Prevent fixed-width content from spilling outside the narrower frame. */
+#main-container img { max-width: 100%; }
