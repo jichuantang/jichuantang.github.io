@@ -104,7 +104,7 @@
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.2/css/academicons.min.css">
 
-   <link rel="stylesheet" href="css/main.css?v=netmap-1">
+   <link rel="stylesheet" href="css/main.css?v=netmap-2">
    <link rel="preload" as="image" href="img/nd-campus-panorama.png" fetchpriority="high">
 
    <!-- Apply saved theme before paint to prevent flash -->
@@ -326,40 +326,58 @@
            they live in the CV PDF (Wang convention: keep the home lean and
            focused on identity + research + recent activity). -->
 
-      <!-- ===== Academic network map (replaces the affiliations logo strip) =====
-           The cards are a plain list with each school's emblem; js/netmap.js
-           also plots them on the dotted world map (img/world-dots.svg) and
-           draws arcs from the hub. To add a place, copy an <li> and set
-           data-lat / data-lon in decimal degrees (west and south negative),
-           data-city for the map label, and data-city-side (left or right). -->
+      <!-- To add a map location, copy an <li> and set data-lat and data-lon
+           in decimal degrees (west and south negative) and data-city for its label. -->
       <section class="section-card netmap-section" aria-labelledby="network-h">
-         <h2 id="network-h">Academic Network</h2>
+         <h2 id="network-h">Education &amp; Research Experience</h2>
          <div class="netmap" id="netmap">
-            <div class="netmap-canvas">
-               <svg class="netmap-svg" viewBox="0 0 1080 408" aria-hidden="true" focusable="false">
-                  <image class="netmap-land" href="img/world-dots.svg" width="1080" height="408" />
-               </svg>
-            </div>
+            <svg class="netmap-svg" viewBox="0 0 1080 270" aria-hidden="true" focusable="false">
+               <image class="netmap-land" href="img/world-dots.svg" width="1080" height="408" />
+            </svg>
             <ul class="netmap-places" aria-label="Academic affiliations">
                <li class="netmap-place is-hub" data-lat="41.705" data-lon="-86.235" data-city="Notre Dame, IN" data-city-side="left">
                   <span class="netmap-emblem"><img src="img/emblems/notre-dame.png" alt="" width="44" height="54" loading="lazy" decoding="async"></span>
-                  <span class="netmap-text"><strong>University of Notre Dame</strong><span class="netmap-role">Ph.D. candidate</span><span class="netmap-meta">2023&ndash;present &middot; USA</span></span>
+                  <div class="netmap-text">
+                     <strong>University of Notre Dame</strong>
+                     <span class="netmap-role">Ph.D. candidate</span>
+                     <span class="netmap-meta">2023&ndash;present &middot; Notre Dame, IN, USA</span>
+                     <a class="netmap-link" href="https://www.brewicklab.org/">Brewick Group</a>
+                  </div>
                </li>
                <li class="netmap-place" data-lat="22.533" data-lon="113.931" data-city="Shenzhen">
                   <span class="netmap-emblem"><img src="img/emblems/shenzhen.png" alt="" width="80" height="80" loading="lazy" decoding="async"></span>
-                  <span class="netmap-text"><strong>Shenzhen University</strong><span class="netmap-role">Research assistant</span><span class="netmap-meta">2022&ndash;2023 &middot; China</span></span>
+                  <div class="netmap-text">
+                     <strong>Shenzhen University</strong>
+                     <span class="netmap-role">Research assistant</span>
+                     <span class="netmap-meta">2022&ndash;2023 &middot; Shenzhen, China</span>
+                     <a class="netmap-link" href="research.html#proj-mems">MEMS sensor denoising</a>
+                  </div>
                </li>
                <li class="netmap-place" data-lat="1.348" data-lon="103.683" data-city="Singapore">
                   <span class="netmap-emblem"><img src="img/emblems/ntu.png" alt="" width="126" height="160" loading="lazy" decoding="async"></span>
-                  <span class="netmap-text"><strong>Nanyang Technological University</strong><span class="netmap-role">Visiting student</span><span class="netmap-meta">2022 &middot; Singapore</span></span>
+                  <div class="netmap-text">
+                     <strong>Nanyang Technological University</strong>
+                     <span class="netmap-role">Visiting student, LIFT Laboratory</span>
+                     <span class="netmap-meta">2022 &middot; Singapore</span>
+                     <a class="netmap-link" href="research.html#proj-footbridge">Footbridge vibration control</a>
+                  </div>
                </li>
                <li class="netmap-place" data-lat="39.108" data-lon="117.170" data-city="Tianjin">
                   <span class="netmap-emblem"><img src="img/emblems/tianjin.png" alt="" width="158" height="160" loading="lazy" decoding="async"></span>
-                  <span class="netmap-text"><strong>Tianjin University</strong><span class="netmap-role">M.S., Civil Engineering</span><span class="netmap-meta">2019&ndash;2022 &middot; China</span></span>
+                  <div class="netmap-text">
+                     <strong>Tianjin University</strong>
+                     <span class="netmap-role">M.S., Civil Engineering</span>
+                     <span class="netmap-meta">2019&ndash;2022 &middot; Tianjin, China</span>
+                     <a class="netmap-link" href="publication.html#pub-thesis">Master&rsquo;s thesis</a>
+                  </div>
                </li>
                <li class="netmap-place" data-lat="30.484" data-lon="114.309" data-city="Wuhan">
                   <span class="netmap-emblem"><img src="img/emblems/hbut.png" alt="" width="160" height="160" loading="lazy" decoding="async"></span>
-                  <span class="netmap-text"><strong>Hubei University of Technology</strong><span class="netmap-role">B.S., Civil Engineering</span><span class="netmap-meta">2015&ndash;2019 &middot; China</span></span>
+                  <div class="netmap-text">
+                     <strong>Hubei University of Technology</strong>
+                     <span class="netmap-role">B.S., Civil Engineering</span>
+                     <span class="netmap-meta">2015&ndash;2019 &middot; Wuhan, China</span>
+                  </div>
                </li>
             </ul>
          </div>
@@ -377,7 +395,7 @@
    <script src="js/w3data.js"></script>
    <script>w3IncludeHTML()</script>
    <script src="js/main.js"></script>
-   <script src="js/netmap.js"></script>
+   <script src="js/netmap.js?v=netmap-2"></script>
    <script>
       $(document).ready(function() {
          $("li#home a").addClass("active").addClass("hvr-bubble-bottom");

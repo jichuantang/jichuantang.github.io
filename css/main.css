@@ -681,31 +681,32 @@ cite {
   }
 }
 
-/* === Academic network map (home page) ==================================
-   Dotted world map with arcs from the hub, plotted by js/netmap.js, and a
-   row of emblem cards under it (a stacked list on phones). */
+/* === Education and research experience (home page) ===================== */
 .netmap {
-  position: relative;
   border: 1px solid var(--border-soft);
   border-radius: 14px;
   background: linear-gradient(180deg, #fbfcfe 0%, #f1f4f8 100%);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   --netmap-halo: #f7f9fc;
+  --netmap-hub: #a37723;
 }
-.netmap-canvas { position: relative; aspect-ratio: 1080 / 408; }
 .netmap-svg {
-  position: absolute;
-  inset: 0;
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  overflow: hidden;
 }
 .netmap-land { opacity: 0.6; }
 
-.netmap-arc { fill: none; stroke-linecap: round; transition: opacity 0.2s ease; }
-.netmap-stop-a { stop-color: var(--tone-1); }
-.netmap-stop-b { stop-color: var(--tone-2); }
+.netmap-arc {
+  fill: none;
+  stroke: var(--tone-2);
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.netmap-arc.is-active { opacity: 1; }
 .netmap-dot {
   fill: var(--tone-1);
   stroke: var(--bg);
@@ -713,18 +714,7 @@ cite {
   transform-origin: center;
   transition: transform 0.2s ease;
 }
-.netmap-pulse { fill: var(--tone-2); }
-.netmap-ping {
-  fill: var(--tone-1);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: netmap-ping 2.6s ease-out infinite;
-}
-@keyframes netmap-ping {
-  0%   { transform: scale(1);   opacity: 0.35; }
-  100% { transform: scale(2.8); opacity: 0; }
-}
+.netmap-node.is-hub .netmap-dot { fill: var(--netmap-hub); }
 .netmap-city {
   fill: var(--muted);
   font-family: inherit;
@@ -732,28 +722,11 @@ cite {
   stroke: var(--netmap-halo);
   stroke-linejoin: round;
   paint-order: stroke;
-  transition: fill 0.2s ease, opacity 0.2s ease;
+  transition: fill 0.2s ease;
 }
 
-/* Hovering a card highlights its place and arc. */
-.netmap.has-active .netmap-arc:not(.is-active) { opacity: 0.2; }
-.netmap.has-active .netmap-city:not(.is-active) { opacity: 0.45; }
 .netmap-node.is-active .netmap-dot { transform: scale(1.45); }
 .netmap-city.is-active { fill: var(--heading); }
-
-/* Draw the arcs in once the map scrolls into view. */
-.netmap.is-animated .netmap-arc {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.25, 1) calc(0.2s + var(--i, 0) * 0.22s), opacity 0.2s ease;
-}
-.netmap.is-animated .netmap-nodes,
-.netmap.is-animated .netmap-cities { opacity: 0; transition: opacity 0.6s ease; }
-.netmap.is-animated .netmap-pulses { opacity: 0; transition: opacity 0.6s ease 1.9s; }
-.netmap.is-animated.is-visible .netmap-arc { stroke-dashoffset: 0; }
-.netmap.is-animated.is-visible .netmap-nodes,
-.netmap.is-animated.is-visible .netmap-cities,
-.netmap.is-animated.is-visible .netmap-pulses { opacity: 1; }
 
 /* Emblem cards */
 .netmap-places {
@@ -798,7 +771,7 @@ cite {
   max-height: 42px;
 }
 .netmap-place.is-active .netmap-emblem { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.netmap-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.netmap-text { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 0; }
 .netmap-text strong {
   display: flex;
   align-items: center;
@@ -811,6 +784,16 @@ cite {
 }
 .netmap-role { color: var(--text); font-size: 0.82rem; line-height: 1.35; }
 .netmap-meta { color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
+#netmap .netmap-text .netmap-link {
+  padding-block: 0.25rem;
+  border-bottom: 0;
+  color: var(--link);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
 
 @media (max-width: 991px) {
   .netmap-place { flex-basis: 33.333%; }
@@ -820,6 +803,7 @@ cite {
   .netmap-places { padding: 0.75rem 0.75rem 0.85rem; }
   .netmap-place { flex-basis: 100%; flex-direction: row; gap: 0.85rem; padding: 0.5rem; text-align: left; }
   .netmap-text strong { display: block; min-height: 0; }
+  .netmap-text { align-items: flex-start; }
   .netmap-emblem { width: 48px; height: 48px; }
   .netmap-emblem img { max-width: 34px; max-height: 34px; }
 }
@@ -827,16 +811,11 @@ cite {
 [data-theme="dark"] .netmap {
   background: linear-gradient(180deg, #111a2e 0%, #0c1424 100%);
   --netmap-halo: #0f1829;
+  --netmap-hub: #d1af5c;
 }
 [data-theme="dark"] .netmap-land { opacity: 0.3; }
-[data-theme="dark"] .netmap-pulse { fill: #e0f2fe; }
 [data-theme="dark"] .netmap-place.is-active { background: rgba(88, 166, 255, 0.08); }
 [data-theme="dark"] .netmap-emblem { border-color: transparent; }
-
-@media (prefers-reduced-motion: reduce) {
-  .netmap-pulses,
-  .netmap-ping { display: none; }
-}
 
 /* === Wang-style hero sidebar (info-dense) ============================== */
 .hero-split { display: flex; flex-wrap: wrap; }
