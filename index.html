@@ -104,7 +104,7 @@
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.2/css/academicons.min.css">
 
-   <link rel="stylesheet" href="css/main.css?v=framed-1">
+   <link rel="stylesheet" href="css/main.css?v=netmap-1">
    <link rel="preload" as="image" href="img/nd-campus-panorama.png" fetchpriority="high">
 
    <!-- Apply saved theme before paint to prevent flash -->
@@ -326,23 +326,42 @@
            they live in the CV PDF (Wang convention: keep the home lean and
            focused on identity + research + recent activity). -->
 
-      <!-- ===== Affiliations strip ===== -->
-      <section class="section-card school-affiliations" aria-label="Academic affiliations">
-         <div class="school-logos">
-            <!-- View boxes remove only the source images' blank padding.
-                 Equal display boxes preserve each logo's original proportions. -->
-            <svg class="school-logo" viewBox="44 41 221 59" role="img" aria-label="University of Notre Dame" width="220" height="84">
-               <image href="img/notre_dame.png" width="306" height="126" />
-            </svg>
-            <svg class="school-logo" viewBox="11 19 926 291" role="img" aria-label="Tianjin University" width="220" height="84">
-               <image href="img/tju.png" width="949" height="330" />
-            </svg>
-            <svg class="school-logo" viewBox="336 121 2328 848" role="img" aria-label="Nanyang Technological University" width="220" height="84">
-               <image href="img/ntu.png" width="3000" height="1082" />
-            </svg>
-            <svg class="school-logo" viewBox="58 22 274 86" role="img" aria-label="Shenzhen University" width="220" height="84">
-               <image href="img/szu.png" width="389" height="129" />
-            </svg>
+      <!-- ===== Academic network map (replaces the affiliations logo strip) =====
+           The cards are a plain list with each school's emblem; js/netmap.js
+           also plots them on the dotted world map (img/world-dots.svg) and
+           draws arcs from the hub. To add a place, copy an <li> and set
+           data-lat / data-lon in decimal degrees (west and south negative),
+           data-city for the map label, and data-city-side (left or right). -->
+      <section class="section-card netmap-section" aria-labelledby="network-h">
+         <h2 id="network-h">Academic Network</h2>
+         <div class="netmap" id="netmap">
+            <div class="netmap-canvas">
+               <svg class="netmap-svg" viewBox="0 0 1080 408" aria-hidden="true" focusable="false">
+                  <image class="netmap-land" href="img/world-dots.svg" width="1080" height="408" />
+               </svg>
+            </div>
+            <ul class="netmap-places" aria-label="Academic affiliations">
+               <li class="netmap-place is-hub" data-lat="41.705" data-lon="-86.235" data-city="Notre Dame, IN" data-city-side="left">
+                  <span class="netmap-emblem"><img src="img/emblems/notre-dame.png" alt="" width="44" height="54" loading="lazy" decoding="async"></span>
+                  <span class="netmap-text"><strong>University of Notre Dame</strong><span class="netmap-role">Ph.D. candidate</span><span class="netmap-meta">2023&ndash;present &middot; USA</span></span>
+               </li>
+               <li class="netmap-place" data-lat="22.533" data-lon="113.931" data-city="Shenzhen">
+                  <span class="netmap-emblem"><img src="img/emblems/shenzhen.png" alt="" width="80" height="80" loading="lazy" decoding="async"></span>
+                  <span class="netmap-text"><strong>Shenzhen University</strong><span class="netmap-role">Research assistant</span><span class="netmap-meta">2022&ndash;2023 &middot; China</span></span>
+               </li>
+               <li class="netmap-place" data-lat="1.348" data-lon="103.683" data-city="Singapore">
+                  <span class="netmap-emblem"><img src="img/emblems/ntu.png" alt="" width="126" height="160" loading="lazy" decoding="async"></span>
+                  <span class="netmap-text"><strong>Nanyang Technological University</strong><span class="netmap-role">Visiting student</span><span class="netmap-meta">2022 &middot; Singapore</span></span>
+               </li>
+               <li class="netmap-place" data-lat="39.108" data-lon="117.170" data-city="Tianjin">
+                  <span class="netmap-emblem"><img src="img/emblems/tianjin.png" alt="" width="158" height="160" loading="lazy" decoding="async"></span>
+                  <span class="netmap-text"><strong>Tianjin University</strong><span class="netmap-role">M.S., Civil Engineering</span><span class="netmap-meta">2019&ndash;2022 &middot; China</span></span>
+               </li>
+               <li class="netmap-place" data-lat="30.484" data-lon="114.309" data-city="Wuhan">
+                  <span class="netmap-emblem"><img src="img/emblems/hbut.png" alt="" width="160" height="160" loading="lazy" decoding="async"></span>
+                  <span class="netmap-text"><strong>Hubei University of Technology</strong><span class="netmap-role">B.S., Civil Engineering</span><span class="netmap-meta">2015&ndash;2019 &middot; China</span></span>
+               </li>
+            </ul>
          </div>
       </section>
 
@@ -358,6 +377,7 @@
    <script src="js/w3data.js"></script>
    <script>w3IncludeHTML()</script>
    <script src="js/main.js"></script>
+   <script src="js/netmap.js"></script>
    <script>
       $(document).ready(function() {
          $("li#home a").addClass("active").addClass("hvr-bubble-bottom");

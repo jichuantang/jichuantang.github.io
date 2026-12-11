@@ -165,7 +165,7 @@ $(document).ready(function() {
       tag(el, 'reveal');
     });
     document.querySelectorAll(
-      '.priority-cards, .news-cards, .school-logos, .news-images'
+      '.priority-cards, .news-cards, .netmap-places, .news-images'
     ).forEach(function(el) {
       tag(el, 'reveal-stagger');
     });
