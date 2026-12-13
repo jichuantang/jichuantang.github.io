@@ -104,7 +104,7 @@
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.2/css/academicons.min.css">
 
-   <link rel="stylesheet" href="css/main.css?v=netmap-2">
+   <link rel="stylesheet" href="css/main.css?v=research-cv-1">
    <link rel="preload" as="image" href="img/nd-campus-panorama.png" fetchpriority="high">
 
    <!-- Apply saved theme before paint to prevent flash -->
@@ -177,56 +177,80 @@
          </div>
       </section>
 
-      <!-- ===== Research application domains shown with images from the AIEMD talk ===== -->
-      <section class="section-card applications-section" aria-labelledby="applications-h">
-         <h2 id="applications-h">Research Applications</h2>
-         <figure class="applications-strip">
-            <img src="img/research-applications-composite.webp" alt="Three research applications shown side by side: cable-stayed bridges, a marine vessel at sea, and an aircraft flow simulation" width="2048" height="430" loading="lazy" decoding="async">
-         </figure>
-      </section>
-
-      <!-- ===== Research Priorities — image-card grid (UST/AIR-Lab convention) ===== -->
-      <section class="section-card" aria-labelledby="interests-h">
-         <h2 id="interests-h">Research Priorities</h2>
-         <p>My research spans a computational pipeline of <strong>modeling, inference, and control</strong>, grounded in <strong>sensing and physical experimentation</strong>. Four complementary priorities guide current projects:</p>
-
-         <div class="priority-cards">
-
-            <a class="priority-card" href="research.html#proj-deeponet" aria-label="Scientific machine learning and operator learning">
-               <div class="priority-img">
-                  <img src="img/deeponet-fexd.png" alt="Full-field Extended DeepONet architecture with branch and trunk networks" width="2519" height="1788" loading="lazy">
-               </div>
-               <h3 class="priority-title">Scientific ML &amp; Operator Learning</h3>
-               <p class="priority-desc">Neural and solution operators, multi-fidelity modeling, and uncertainty-aware surrogates for complex dynamical systems.</p>
-            </a>
-
-            <a class="priority-card priority-card--figure" href="research.html#proj-invshmdiff" aria-label="Read about InvSHMDiff ground motion identification">
-               <div class="priority-img">
-                  <img src="img/invshmdiff-method.png?v=2" alt="Complete InvSHMDiff workflow: bridge sensor signals, random channel masking, Vision Transformer encoder and conditional U-Net diffusion" width="2820" height="1482" loading="lazy">
-               </div>
-               <h3 class="priority-title">Inverse Problems &amp; Generative Inference</h3>
-               <p class="priority-desc">Physics-informed and generative methods for identifying unknown inputs and states from sparse, noisy, and incomplete observations.</p>
-            </a>
-
-            <a class="priority-card" href="research.html#proj-rths" aria-label="Learning-based control">
-               <div class="priority-img">
-                  <img src="img/bridge_rl_control.png" alt="Reinforcement-learning vibration-control scheme for a structural system" width="643" height="531" loading="lazy">
-               </div>
-               <h3 class="priority-title">Learning-Based Control</h3>
-               <p class="priority-desc">Reinforcement learning and data-driven control for vibration mitigation, real-time hybrid simulation, and nonlinear dynamical systems.</p>
-            </a>
-
-            <a class="priority-card" href="research.html#proj-mems" aria-label="Sensing and experimental systems">
-               <div class="priority-img">
-                  <img src="img/mems.jpg" alt="MEMS accelerometer module used in wireless structural sensing" width="582" height="363" loading="lazy">
-               </div>
-               <h3 class="priority-title">Sensing &amp; Experimental Systems</h3>
-               <p class="priority-desc">Wireless sensing, hybrid testing, shaking-table experiments, and field measurements that connect learning methods with physical systems.</p>
-            </a>
-
+      <!-- Research methods, experimental hardware and application domains -->
+      <section class="section-card priorities" aria-labelledby="interests-h">
+         <div class="header-with-button">
+            <h2 id="interests-h">Research Priorities</h2>
+            <a class="link-button" href="research.html">All research projects</a>
          </div>
 
-         <p class="muted-note"><strong>Model &rarr; Infer &rarr; Control</strong>, grounded in sensing and experimentation. &nbsp; <a href="research.html">All research projects &rarr;</a></p>
+         <div class="priority-cards" role="group" aria-label="Research methods">
+            <a class="priority-card" href="research.html#proj-deeponet">
+               <div class="priority-img">
+                  <img src="img/deeponet-fexd.png" alt="Branch and trunk networks in the full-field Extended DeepONet" width="2519" height="1788" loading="lazy" decoding="async">
+               </div>
+               <h3 class="priority-title">Operator Learning</h3>
+               <p class="priority-desc">Neural operators map loading histories to structural responses across space and time.</p>
+            </a>
+            <a class="priority-card" href="research.html#proj-invshmdiff">
+               <div class="priority-img">
+                  <img src="img/invshmdiff-method.png?v=2" alt="InvSHMDiff combines a sensor encoder with a conditional diffusion model" width="2820" height="1482" loading="lazy" decoding="async">
+               </div>
+               <h3 class="priority-title">Inverse Problems</h3>
+               <p class="priority-desc">Conditional diffusion models reconstruct ground motion from sparse, noisy bridge measurements.</p>
+            </a>
+            <a class="priority-card" href="research.html#proj-footbridge">
+               <div class="priority-img">
+                  <img src="img/bridge_rl_control.png" alt="A footbridge model with a semi-active tuned mass damper and a reinforcement learning agent" width="643" height="531" loading="lazy" decoding="async">
+               </div>
+               <h3 class="priority-title">Learning-Based Control</h3>
+               <p class="priority-desc">A reinforcement learning agent adjusts a damper to reduce footbridge vibrations.</p>
+            </a>
+         </div>
+
+         <h3 class="priority-heading" id="hardware-h">Experimental Hardware</h3>
+         <div class="priority-cards hardware" role="group" aria-labelledby="hardware-h">
+            <a class="priority-photo" href="research.html#proj-mems">
+               <span class="priority-frame">
+                  <img src="img/sensor.jpg" alt="Wireless sensor units with antennas" width="242" height="198" loading="lazy" decoding="async">
+               </span>
+               <span>Wireless MEMS Accelerometers</span>
+            </a>
+            <a class="priority-photo" href="research.html#proj-rths">
+               <span class="priority-frame table-photo">
+                  <img src="img/tju_rths_table.webp" alt="The circular shaking platform at Tianjin University" width="500" height="231" loading="lazy" decoding="async">
+               </span>
+               <span>Underwater Shaking Table</span>
+            </a>
+            <a class="priority-photo" href="news.html#news-szu">
+               <span class="priority-frame">
+                  <img src="img/tunnel_train.jpg" alt="Instrumented inspection vehicle for metro tunnels" width="1280" height="719" loading="lazy" decoding="async">
+               </span>
+               <span>Tunnel Inspection Vehicle</span>
+            </a>
+         </div>
+
+         <h3 class="priority-heading" id="applications-h">Research Applications</h3>
+         <div class="priority-cards applications" role="group" aria-labelledby="applications-h">
+            <a class="priority-photo" href="img/application-bridge.webp" aria-label="Bridge Dynamics, view full image">
+               <span class="priority-frame">
+                  <img src="img/application-bridge.webp" alt="Cable-stayed bridges across an urban waterway" width="1344" height="678" loading="lazy" decoding="async">
+               </span>
+               <span>Bridge Dynamics</span>
+            </a>
+            <a class="priority-photo" href="img/application-marine.png" aria-label="Ship Shock Response, view full image">
+               <span class="priority-frame">
+                  <img src="img/application-marine.png" alt="A ship at sea during a shock test" width="850" height="573" loading="lazy" decoding="async">
+               </span>
+               <span>Ship Shock Response</span>
+            </a>
+            <a class="priority-photo" href="img/application-aerospace.jpg" aria-label="Aircraft Dynamics, view full image">
+               <span class="priority-frame">
+                  <img src="img/application-aerospace.jpg" alt="Simulated flow field around an aircraft" width="1025" height="554" loading="lazy" decoding="async">
+               </span>
+               <span>Aircraft Dynamics</span>
+            </a>
+         </div>
       </section>
 
       <!-- ===== Latest News — Wang-style image-card grid ===== -->
@@ -322,64 +346,68 @@
          <p class="muted-note"><a href="publication.html">Full publication list &rarr;</a></p>
       </section>
 
-      <!-- Education and Awards intentionally moved off the home page —
-           they live in the CV PDF (Wang convention: keep the home lean and
-           focused on identity + research + recent activity). -->
-
-      <!-- To add a map location, copy an <li> and set data-lat and data-lon
-           in decimal degrees (west and south negative) and data-city for its label. -->
+      <!-- Keep affiliations newest first. The map reads each city's coordinates here. -->
       <section class="section-card netmap-section" aria-labelledby="network-h">
          <h2 id="network-h">Education &amp; Research Experience</h2>
          <div class="netmap" id="netmap">
-            <svg class="netmap-svg" viewBox="0 0 1080 270" aria-hidden="true" focusable="false">
-               <image class="netmap-land" href="img/world-dots.svg" width="1080" height="408" />
-            </svg>
-            <ul class="netmap-places" aria-label="Academic affiliations">
-               <li class="netmap-place is-hub" data-lat="41.705" data-lon="-86.235" data-city="Notre Dame, IN" data-city-side="left">
+            <ol class="netmap-places" role="list" aria-label="Academic affiliations, most recent first">
+               <li class="netmap-place is-hub" data-lat="41.705" data-lon="-86.235" data-city="Notre Dame, IN">
+                  <span class="netmap-date"><time datetime="2023">2023</time>&ndash;present</span>
                   <span class="netmap-emblem"><img src="img/emblems/notre-dame.png" alt="" width="44" height="54" loading="lazy" decoding="async"></span>
                   <div class="netmap-text">
                      <strong>University of Notre Dame</strong>
-                     <span class="netmap-role">Ph.D. candidate</span>
-                     <span class="netmap-meta">2023&ndash;present &middot; Notre Dame, IN, USA</span>
+                     <span class="netmap-role">Ph.D. candidate in Civil Engineering</span>
+                     <span class="netmap-location">Notre Dame, IN, USA</span>
                      <a class="netmap-link" href="https://www.brewicklab.org/">Brewick Group</a>
                   </div>
+                  <svg class="netmap-svg" viewBox="660 12 780 300" aria-hidden="true" focusable="false">
+                     <!-- Wrap the existing dot map at the Pacific. -->
+                     <g class="netmap-land">
+                        <image href="img/world-dots.svg" width="1080" height="408" />
+                        <image href="img/world-dots.svg" x="1080" width="1080" height="408" />
+                     </g>
+                  </svg>
                </li>
                <li class="netmap-place" data-lat="22.533" data-lon="113.931" data-city="Shenzhen">
+                  <span class="netmap-date"><time datetime="2022">2022</time>&ndash;<time datetime="2023">2023</time></span>
                   <span class="netmap-emblem"><img src="img/emblems/shenzhen.png" alt="" width="80" height="80" loading="lazy" decoding="async"></span>
                   <div class="netmap-text">
                      <strong>Shenzhen University</strong>
                      <span class="netmap-role">Research assistant</span>
-                     <span class="netmap-meta">2022&ndash;2023 &middot; Shenzhen, China</span>
-                     <a class="netmap-link" href="research.html#proj-mems">MEMS sensor denoising</a>
+                     <span class="netmap-location">Shenzhen, China</span>
                   </div>
+                  <a class="netmap-link" href="research.html#proj-mems">MEMS sensor denoising</a>
                </li>
                <li class="netmap-place" data-lat="1.348" data-lon="103.683" data-city="Singapore">
+                  <span class="netmap-date"><time datetime="2022">2022</time></span>
                   <span class="netmap-emblem"><img src="img/emblems/ntu.png" alt="" width="126" height="160" loading="lazy" decoding="async"></span>
                   <div class="netmap-text">
                      <strong>Nanyang Technological University</strong>
                      <span class="netmap-role">Visiting student, LIFT Laboratory</span>
-                     <span class="netmap-meta">2022 &middot; Singapore</span>
-                     <a class="netmap-link" href="research.html#proj-footbridge">Footbridge vibration control</a>
+                     <span class="netmap-location">Singapore</span>
                   </div>
+                  <a class="netmap-link" href="research.html#proj-footbridge">Footbridge vibration control</a>
                </li>
                <li class="netmap-place" data-lat="39.108" data-lon="117.170" data-city="Tianjin">
+                  <span class="netmap-date"><time datetime="2019">2019</time>&ndash;<time datetime="2022">2022</time></span>
                   <span class="netmap-emblem"><img src="img/emblems/tianjin.png" alt="" width="158" height="160" loading="lazy" decoding="async"></span>
                   <div class="netmap-text">
                      <strong>Tianjin University</strong>
-                     <span class="netmap-role">M.S., Civil Engineering</span>
-                     <span class="netmap-meta">2019&ndash;2022 &middot; Tianjin, China</span>
-                     <a class="netmap-link" href="publication.html#pub-thesis">Master&rsquo;s thesis</a>
+                     <span class="netmap-role">M.S. in Civil Engineering</span>
+                     <span class="netmap-location">Tianjin, China</span>
                   </div>
+                  <a class="netmap-link" href="publication.html#pub-thesis">Master’s thesis</a>
                </li>
                <li class="netmap-place" data-lat="30.484" data-lon="114.309" data-city="Wuhan">
+                  <span class="netmap-date"><time datetime="2015">2015</time>&ndash;<time datetime="2019">2019</time></span>
                   <span class="netmap-emblem"><img src="img/emblems/hbut.png" alt="" width="160" height="160" loading="lazy" decoding="async"></span>
                   <div class="netmap-text">
                      <strong>Hubei University of Technology</strong>
-                     <span class="netmap-role">B.S., Civil Engineering</span>
-                     <span class="netmap-meta">2015&ndash;2019 &middot; Wuhan, China</span>
+                     <span class="netmap-role">B.S. in Civil Engineering</span>
+                     <span class="netmap-location">Wuhan, China</span>
                   </div>
                </li>
-            </ul>
+            </ol>
          </div>
       </section>
 
@@ -395,7 +423,7 @@
    <script src="js/w3data.js"></script>
    <script>w3IncludeHTML()</script>
    <script src="js/main.js"></script>
-   <script src="js/netmap.js?v=netmap-2"></script>
+   <script src="js/netmap.js?v=netmap-3"></script>
    <script>
       $(document).ready(function() {
          $("li#home a").addClass("active").addClass("hvr-bubble-bottom");

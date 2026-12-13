@@ -1,113 +1,99 @@
-/* Plots academic affiliations on the home page and highlights the map
-   location for the card in use. Uses the same projection as
-   img/world-dots.svg:  x = ((lon - LON0) mod 360) * K,  y = (LAT0 - lat) * K
-   Without JavaScript the cards below the map still list every institution. */
+/* Academic affiliations, in reverse chronological order. All dates, places
+   and links are in the HTML. The map is a visual enhancement only. */
 (function () {
   'use strict';
 
-  var root = document.getElementById('netmap');
-  if (!root || !document.createElementNS) return;
+  const root = document.getElementById('netmap');
+  if (!root) return;
+  const svg = root.querySelector('.netmap-svg');
+  const places = Array.from(root.querySelectorAll('.netmap-place'));
+  if (!svg || !places.length) return;
 
-  var NS = 'http://www.w3.org/2000/svg';
-  var K = 3, LON0 = -169, LAT0 = 78, W = 360 * K;
-  var svg = root.querySelector('.netmap-svg');
-  var places = Array.prototype.slice.call(root.querySelectorAll('.netmap-place'));
-  var hubEl = root.querySelector('.netmap-place.is-hub');
-  if (!svg || !hubEl) return;
-
-  // Sizes in CSS pixels, converted to map units on resize so dots, lines and
-  // labels keep the same on-screen size on phones and wide screens.
-  var PX = { hub: 6.5, node: 5, ring: 1.6, arc: 1.6, font: 11.5, gap: 9, halo: 3 };
-  var sized = [];
-
-  function project(el) {
-    var lat = parseFloat(el.getAttribute('data-lat'));
-    var lon = parseFloat(el.getAttribute('data-lon'));
-    return [((((lon - LON0) % 360) + 360) % 360) * K, (LAT0 - lat) * K];
-  }
-  function make(tag, attrs, parent) {
-    var n = document.createElementNS(NS, tag);
-    for (var k in attrs) n.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(n);
-    return n;
-  }
-  function r1(v) { return Math.round(v * 10) / 10; }
-
-  var arcLayer = make('g', { 'class': 'netmap-arcs' }, svg);
-  var nodeLayer = make('g', { 'class': 'netmap-nodes' }, svg);
-  var cityLayer = make('g', { 'class': 'netmap-cities' }, svg);
-  var hub = project(hubEl);
-  var bottom = svg.viewBox.baseVal.height;
-
-  function addCity(place, p, direction) {
-    var name = place.getAttribute('data-city');
-    if (!name) return null;
-    var t = make('text', { x: r1(p[0]), y: r1(p[1]), 'class': 'netmap-city',
-      'text-anchor': direction < 0 ? 'end' : 'start', 'dominant-baseline': 'central' }, cityLayer);
-    t.textContent = name;
-    return t;
+  function draw(tag, parent, attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const key in attrs) el.setAttribute(key, attrs[key]);
+    parent.appendChild(el);
+    return el;
   }
 
-  function addArc(p) {
-    var cx = (hub[0] + p[0]) / 2;
-    var cy = Math.max(0, (hub[1] + p[1]) / 2 - Math.abs(p[0] - hub[0]) * 0.2);
-    var d = 'M' + r1(hub[0]) + ' ' + r1(hub[1]) + 'Q' + r1(cx) + ' ' + r1(cy) + ' ' + r1(p[0]) + ' ' + r1(p[1]);
-    var arc = make('path', { d: d, 'class': 'netmap-arc' }, arcLayer);
-    sized.push([arc, 'stroke-width', PX.arc]);
-    return arc;
-  }
-
-  var parts = places.map(function (place) {
-    var p = project(place);
-    var isHub = place === hubEl;
-    var direction = place.getAttribute('data-city-side') === 'left' ? -1 : 1;
-    var node = make('g', { 'class': isHub ? 'netmap-node is-hub' : 'netmap-node' }, nodeLayer);
-    var dot = make('circle', { cx: r1(p[0]), cy: r1(p[1]), 'class': 'netmap-dot' }, node);
-    sized.push([dot, 'r', isHub ? PX.hub : PX.node], [dot, 'stroke-width', PX.ring]);
-    bottom = Math.max(bottom, p[1] + 36);
-    return {
-      place: place, node: node, arc: isHub ? null : addArc(p),
-      city: addCity(place, p, direction), position: p, direction: direction
-    };
+  // world-dots.svg starts at 169° W, 78° N, with three units per degree.
+  // Use the next copy of the Americas to show the shorter Pacific crossing.
+  const arcs = draw('g', svg, {});
+  const parts = places.map(place => {
+    const lon = Number(place.dataset.lon);
+    const x = (lon + (lon < 0 ? 360 : 0) + 169) * 3;
+    const y = (78 - Number(place.dataset.lat)) * 3;
+    const current = place.classList.contains('is-hub');
+    const node = draw('g', svg, { class: 'netmap-node' + (current ? ' is-hub' : '') });
+    const ring = draw('circle', node, { class: 'netmap-ring', cx: x, cy: y });
+    const dot = draw('circle', node, { class: 'netmap-dot', cx: x, cy: y });
+    const label = draw('text', node, {
+      class: 'netmap-city', 'text-anchor': 'end', 'dominant-baseline': 'central'
+    });
+    label.textContent = place.dataset.city;
+    return { place, current, x, y, node, ring, dot, label };
   });
-  // Include any future locations farther south than the default crop.
-  svg.viewBox.baseVal.height = bottom;
 
+  const hub = parts.find(part => part.current);
+  if (!hub) return;
+  const prior = parts.filter(part => part !== hub);
+  prior.forEach(part => {
+    const mid = (part.x + hub.x) / 2;
+    part.arc = draw('path', arcs, {
+      class: 'netmap-arc', d: 'M' + part.x + ' ' + part.y + ' Q' + mid + ' -25 ' + hub.x + ' ' + hub.y
+    });
+  });
+
+  // Keep dots at exact coordinates. Space the neighboring labels independently.
+  const northToSouth = prior.slice().sort((a, b) => a.y - b.y);
+  const west = Math.min(...parts.map(part => part.x));
   function resize() {
-    var w = svg.getBoundingClientRect().width;
-    if (!w) return;
-    var u = W / w; // map units per CSS pixel
-    sized.forEach(function (s) { s[0].setAttribute(s[1], Math.round(s[2] * u * 100) / 100); });
-    parts.forEach(function (part) {
-      if (!part.city) return;
-      part.city.setAttribute('x', r1(part.position[0] + part.direction * PX.gap * u));
-      part.city.setAttribute('font-size', r1(PX.font * u));
-      part.city.setAttribute('stroke-width', r1(PX.halo * u));
+    const width = svg.getBoundingClientRect().width;
+    if (!width) return;
+    const box = svg.viewBox.baseVal;
+    const unit = box.width / width;
+    const font = width < 390 ? 12 : 13;
+    const gap = (font + 5) * unit;
+    // Allow room for the westernmost label and the gold marker at the right.
+    box.x = Math.min(660, Math.max(hub.x - box.width + 14 * unit, west - 84 * unit));
+    const rows = northToSouth.map(part => part.y);
+    for (let i = 1; i < rows.length; i++) {
+      rows[i] = Math.max(rows[i], rows[i - 1] + gap);
+    }
+    const shift = Math.max(0, ...rows.map((row, i) => row - northToSouth[i].y)) / 2;
+    northToSouth.forEach((part, i) => {
+      part.label.setAttribute('x', part.x - 9 * unit);
+      part.label.setAttribute('y', rows[i] - shift);
+    });
+    hub.label.setAttribute('x', Math.min(hub.x + 42 * unit, box.x + box.width - 6 * unit));
+    hub.label.setAttribute('y', hub.y + 19 * unit);
+    parts.forEach(part => {
+      const radius = part.current ? 6 : Math.min(4.5, width / 82);
+      part.dot.setAttribute('r', radius * unit);
+      part.ring.setAttribute('r', (radius + 4) * unit);
+      part.label.setAttribute('font-size', font * unit);
     });
   }
   resize();
   if (window.ResizeObserver) new ResizeObserver(resize).observe(svg);
   else window.addEventListener('resize', resize);
 
-  function highlight(active) {
-    parts.forEach(function (part) {
-      var enabled = part === active;
-      part.place.classList.toggle('is-active', enabled);
-      part.node.classList.toggle('is-active', enabled);
-      if (part.city) part.city.classList.toggle('is-active', enabled);
-      if (part.arc) part.arc.classList.toggle('is-active', enabled);
+  // Show the most recent transition at rest, and a single connection on hover or focus.
+  let hovered, focused;
+  function highlight() {
+    const active = hovered || focused;
+    const origin = active && active !== hub ? active : prior[0];
+    parts.forEach(part => {
+      part.place.classList.toggle('is-active', part === active);
+      part.node.classList.toggle('is-active', part === active);
+      if (part.arc) part.arc.classList.toggle('is-active', part === origin);
     });
   }
-
-  var hovered = null, focused = null;
-  parts.forEach(function (part) {
-    part.place.addEventListener('mouseenter', function () { hovered = part; highlight(part); });
-    part.place.addEventListener('mouseleave', function () { hovered = null; highlight(focused); });
-    part.place.addEventListener('focusin', function () { focused = part; highlight(part); });
-    part.place.addEventListener('focusout', function (event) {
-      if (part.place.contains(event.relatedTarget)) return;
-      focused = null;
-      highlight(hovered);
-    });
+  parts.forEach(part => {
+    part.place.addEventListener('mouseenter', () => { hovered = part; highlight(); });
+    part.place.addEventListener('mouseleave', () => { hovered = null; highlight(); });
+    part.place.addEventListener('focusin', () => { focused = part; highlight(); });
+    part.place.addEventListener('focusout', () => { focused = null; highlight(); });
   });
+  highlight();
 })();
