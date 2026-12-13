@@ -104,7 +104,7 @@
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.2/css/academicons.min.css">
 
-   <link rel="stylesheet" href="css/main.css?v=research-cv-2">
+   <link rel="stylesheet" href="css/main.css?v=photo-map-1">
    <link rel="preload" as="image" href="img/nd-campus-panorama.png" fetchpriority="high">
 
    <!-- Apply saved theme before paint to prevent flash -->
@@ -127,7 +127,9 @@
       <section class="section-card" aria-labelledby="bio-h">
          <div class="row hero-split">
             <aside class="col-sm-5 col-md-4 about-sidebar" aria-label="Researcher profile">
-               <img class="img-responsive img-thumbnail" src="img/tang.jpg" alt="Photograph of Jichuan Tang" width="1280" height="1280">
+               <button type="button" class="image-trigger">
+                  <img class="img-responsive img-thumbnail" src="img/tang.jpg" alt="Photograph of Jichuan Tang" width="1280" height="1280">
+               </button>
                <h1 class="sidebar-name">Jichuan Tang</h1>
                <p class="sidebar-role">
                   Ph.D. Candidate<br>
@@ -171,7 +173,9 @@
                     systems through data-efficient ML. Swap any time at
                     img/research-vision.png. -->
                <figure class="vision-figure">
-                  <img src="img/research-vision.png" alt="Research vision: structural dynamics (bridge with seismic trace), scientific machine learning (neural network), and wireless structural health monitoring (instrumented beam) converging on safer civil-engineering systems" width="1672" height="941" loading="lazy">
+                  <button type="button" class="image-trigger">
+                     <img src="img/research-vision.png" alt="Research vision: structural dynamics (bridge with seismic trace), scientific machine learning (neural network), and wireless structural health monitoring (instrumented beam) converging on safer civil-engineering systems" width="1672" height="941" loading="lazy">
+                  </button>
                </figure>
             </div>
          </div>
@@ -181,55 +185,63 @@
       <section class="section-card priorities" aria-labelledby="interests-h">
          <div class="header-with-button">
             <h2 id="interests-h">Research Priorities</h2>
-            <a class="link-button" href="research.html">All research projects</a>
+            <a class="link-button" href="research.html" aria-label="All research projects">
+               <span class="long-link">All research projects</span><span class="short-link">View all &rarr;</span>
+            </a>
          </div>
 
-         <div class="priority-cards" role="group" aria-label="Research methods">
-            <a class="priority-card" href="research.html#proj-deeponet">
-               <div class="priority-img">
-                  <img src="img/deeponet-fexd.png" alt="Branch and trunk networks in the full-field Extended DeepONet" width="2519" height="1788" loading="lazy" decoding="async">
+         <div class="priority-group">
+            <div class="priority-cards" role="group" aria-label="Research methods">
+               <div class="priority-card">
+                  <button type="button" class="image-trigger priority-img">
+                     <img src="img/deeponet-fexd.png" alt="Branch and trunk networks in the full-field Extended DeepONet" width="2519" height="1788" loading="lazy" decoding="async">
+                  </button>
+                  <h3 class="priority-title"><a href="research.html#proj-deeponet">SciML &amp; Operator Learning</a></h3>
                </div>
-               <h3 class="priority-title">SciML &amp; Operator Learning</h3>
-            </a>
-            <a class="priority-card" href="research.html#proj-invshmdiff">
-               <div class="priority-img">
-                  <img src="img/invshmdiff-method.png?v=2" alt="InvSHMDiff combines a sensor encoder with a conditional diffusion model" width="2820" height="1482" loading="lazy" decoding="async">
+               <div class="priority-card">
+                  <button type="button" class="image-trigger priority-img">
+                     <img src="img/invshmdiff-method.png?v=2" alt="InvSHMDiff combines a sensor encoder with a conditional diffusion model" width="2820" height="1482" loading="lazy" decoding="async">
+                  </button>
+                  <h3 class="priority-title"><a href="research.html#proj-invshmdiff">Inverse Problem &amp; Diffusion Model</a></h3>
                </div>
-               <h3 class="priority-title">Inverse Problem &amp; Diffusion Model</h3>
-            </a>
-            <a class="priority-card" href="research.html#proj-footbridge">
-               <div class="priority-img">
-                  <img src="img/bridge_rl_control.png" alt="A footbridge model with a semi-active tuned mass damper and a reinforcement learning agent" width="643" height="531" loading="lazy" decoding="async">
+               <div class="priority-card">
+                  <button type="button" class="image-trigger priority-img">
+                     <img src="img/bridge_rl_control.png" alt="A footbridge model with a semi-active tuned mass damper and a reinforcement learning agent" width="643" height="531" loading="lazy" decoding="async">
+                  </button>
+                  <h3 class="priority-title"><a href="research.html#proj-footbridge">Learning-Based Control</a></h3>
                </div>
-               <h3 class="priority-title">Learning-Based Control</h3>
-            </a>
+            </div>
          </div>
 
          <h3 class="priority-heading" id="hardware-h">Experimental Hardware</h3>
-         <div class="priority-cards hardware" role="group" aria-labelledby="hardware-h">
-            <a class="priority-photo" href="research.html#proj-mems">
-               <span class="priority-frame">
-                  <img src="img/mems.jpg" alt="Circuit board for a wireless MEMS accelerometer" width="582" height="363" loading="lazy" decoding="async">
-               </span>
-               <span>Wireless MEMS Accelerometers</span>
-            </a>
-            <a class="priority-photo" href="research.html#proj-rths">
-               <span class="priority-frame">
-                  <img src="img/tju_rths_table.webp" alt="Horizontal and vertical actuators, actuator sensors and accelerometer layout on the Tianjin University shaking table" width="500" height="231" loading="lazy" decoding="async">
-               </span>
-               <span>Underwater Shaking Table</span>
-            </a>
-            <a class="priority-photo" href="news.html#news-szu">
-               <span class="priority-frame vehicle">
-                  <img src="img/tunnel_train.jpg" alt="Instrumented inspection vehicle for metro tunnels" width="1280" height="719" loading="lazy" decoding="async">
-               </span>
-               <span>Tunnel Inspection Vehicle</span>
-            </a>
+         <div class="priority-group">
+            <div class="priority-cards hardware" role="group" aria-labelledby="hardware-h">
+               <div class="priority-photo">
+                  <button type="button" class="image-trigger priority-frame">
+                     <img src="img/mems.jpg" alt="Circuit board for a wireless MEMS accelerometer" width="582" height="363" loading="lazy" decoding="async">
+                  </button>
+                  <a href="research.html#proj-mems">Wireless MEMS Accelerometers</a>
+               </div>
+               <div class="priority-photo">
+                  <button type="button" class="image-trigger priority-frame">
+                     <img src="img/tju_rths_table.webp" alt="Horizontal and vertical actuators, actuator sensors and accelerometer layout on the Tianjin University shaking table" width="500" height="231" loading="lazy" decoding="async">
+                  </button>
+                  <a href="research.html#proj-rths">Underwater Shaking Table</a>
+               </div>
+               <div class="priority-photo">
+                  <button type="button" class="image-trigger priority-frame vehicle">
+                     <img src="img/tunnel_train.jpg" alt="Instrumented inspection vehicle for metro tunnels" width="1280" height="719" loading="lazy" decoding="async">
+                  </button>
+                  <a href="news.html#news-szu">Tunnel Inspection Vehicle</a>
+               </div>
+            </div>
          </div>
 
          <h3 class="priority-heading" id="applications-h">Research Applications</h3>
          <figure class="applications-strip">
-            <img src="img/research-applications-composite.webp" alt="Three research applications shown side by side: cable-stayed bridges, a marine vessel at sea, and an aircraft flow simulation" width="2048" height="430" loading="lazy" decoding="async">
+            <button type="button" class="image-trigger">
+               <img src="img/research-applications-composite.webp" alt="Three research applications shown side by side: cable-stayed bridges, a marine vessel at sea, and an aircraft flow simulation" width="2048" height="430" loading="lazy" decoding="async">
+            </button>
          </figure>
       </section>
 
@@ -241,35 +253,35 @@
          </div>
          <div class="news-cards">
 
-            <a class="news-card" href="news.html#news-emi-cvpr-2026" aria-label="EMI 2026 talk and CVPR 2026, June 2026">
-               <div class="news-card-img">
+            <article class="news-card">
+               <button type="button" class="image-trigger news-card-img">
                   <img src="img/emi_2026_talk.jpg" alt="Giving the EMI 2026 talk at the University of Colorado Boulder" width="1024" height="683" loading="lazy">
-               </div>
-               <div class="news-card-meta">
+               </button>
+               <a class="news-card-meta" href="news.html#news-emi-cvpr-2026" aria-label="EMI 2026 talk and CVPR 2026, June 2026">
                   <span class="news-card-date">Jun 2026</span>
                   <h3 class="news-card-title">EMI 2026 talk &amp; CVPR 2026</h3>
-               </div>
-            </a>
+               </a>
+            </article>
 
-            <a class="news-card" href="news.html#news-candidacy" aria-label="Passed Ph.D. candidacy exam, May 2026">
-               <div class="news-card-img">
+            <article class="news-card">
+               <button type="button" class="image-trigger news-card-img">
                   <img src="img/candidacy_2026.jpg" alt="Title slide of Ph.D. candidacy presentation: Next-generation Surrogate Modeling Strategies for Complex Dynamical Systems" width="1920" height="1080" loading="lazy">
-               </div>
-               <div class="news-card-meta">
+               </button>
+               <a class="news-card-meta" href="news.html#news-candidacy" aria-label="Passed Ph.D. candidacy exam, May 2026">
                   <span class="news-card-date">May 2026</span>
                   <h3 class="news-card-title">Passed Ph.D. candidacy exam</h3>
-               </div>
-            </a>
+               </a>
+            </article>
 
-            <a class="news-card" href="news.html#news-upr-sai" aria-label="UPR–ND Winter School for Scientific AI, January 2026">
-               <div class="news-card-img">
+            <article class="news-card">
+               <button type="button" class="image-trigger news-card-img">
                   <img src="img/winter_school_2026_group.jpg" alt="UPR–ND Winter School 2026 group" width="2048" height="1536" loading="lazy">
-               </div>
-               <div class="news-card-meta">
+               </button>
+               <a class="news-card-meta" href="news.html#news-upr-sai" aria-label="UPR–ND Winter School for Scientific AI, January 2026">
                   <span class="news-card-date">Jan 2026</span>
                   <h3 class="news-card-title">Tutorial &amp; poster at the UPR–ND Winter School for Scientific AI</h3>
-               </div>
-            </a>
+               </a>
+            </article>
 
          </div>
       </section>
@@ -279,9 +291,9 @@
          <h2 id="selpubs-h">Selected Publications</h2>
          <ul class="publications">
             <li class="publication-entry-with-cover">
-               <div class="publication-cover-wrap">
+               <button type="button" class="image-trigger publication-cover-wrap">
                   <img class="publication-cover" src="img/journals/aei-cover.jpg" width="120" height="160" loading="lazy" decoding="async" alt="Advanced Engineering Informatics journal cover">
-               </div>
+               </button>
                <div class="publication-citation">
                   <strong>Jichuan Tang</strong>, D. An, P. T. Brewick, C. Wang.
                   &ldquo;<a href="publication.html#pub-conditional-diffusion">Using Conditional Diffusion Models for Data-Driven Ground Motion Identification of Structural Dynamic Systems Under Uncertainty</a>.&rdquo;
@@ -294,9 +306,9 @@
                </div>
             </li>
             <li class="publication-entry-with-cover">
-               <div class="publication-cover-wrap">
+               <button type="button" class="image-trigger publication-cover-wrap">
                   <img class="publication-cover" src="img/journals/jcce-cover.png" width="195" height="252" loading="lazy" decoding="async" alt="ASCE Journal of Computing in Civil Engineering cover">
-               </div>
+               </button>
                <div class="publication-citation">
                   <strong>Jichuan Tang</strong>, R. G. McClarren, C. Sweet, P. T. Brewick.
                   &ldquo;<a href="publication.html#pub-deeponet">A Full-field Extended Deep Operator Network as a Spatio-temporal Surrogate for Structural Dynamics</a>.&rdquo;
@@ -309,9 +321,9 @@
                </div>
             </li>
             <li class="publication-entry-with-cover">
-               <div class="publication-cover-wrap">
+               <button type="button" class="image-trigger publication-cover-wrap">
                   <img class="publication-cover" src="img/journals/schm-cover.png" width="114" height="150" loading="lazy" decoding="async" alt="Structural Control and Health Monitoring cover">
-               </div>
+               </button>
                <div class="publication-citation">
                   N. Li, <strong>Jichuan Tang</strong>, Z.-X. Li, S. Gao.
                   &ldquo;<a href="publication.html#pub-rths">Reinforcement Learning Control Method for Real-time Hybrid Simulation based on Deep Deterministic Policy Gradient Algorithm</a>.&rdquo;
@@ -326,68 +338,54 @@
          <p class="muted-note"><a href="publication.html">Full publication list &rarr;</a></p>
       </section>
 
-      <!-- Keep affiliations newest first. The map reads each city's coordinates here. -->
-      <section class="section-card netmap-section" aria-labelledby="network-h">
+      <section class="section-card" aria-labelledby="network-h">
          <h2 id="network-h">Education &amp; Research Experience</h2>
          <div class="netmap" id="netmap">
-            <ol class="netmap-places" role="list" aria-label="Academic affiliations, most recent first">
-               <li class="netmap-place is-hub" data-lat="41.705" data-lon="-86.235" data-city="Notre Dame, IN">
-                  <span class="netmap-date"><time datetime="2023">2023</time>&ndash;present</span>
-                  <span class="netmap-emblem"><img src="img/emblems/notre-dame.png" alt="" width="44" height="54" loading="lazy" decoding="async"></span>
-                  <div class="netmap-text">
-                     <strong>University of Notre Dame</strong>
-                     <span class="netmap-role">Ph.D. candidate in Civil Engineering</span>
-                     <span class="netmap-location">Notre Dame, IN, USA</span>
-                     <a class="netmap-link" href="https://www.brewicklab.org/">Brewick Group</a>
-                  </div>
-                  <svg class="netmap-svg" viewBox="660 12 780 300" aria-hidden="true" focusable="false">
-                     <!-- Wrap the existing dot map at the Pacific. -->
-                     <g class="netmap-land">
-                        <image href="img/world-dots.svg" width="1080" height="408" />
-                        <image href="img/world-dots.svg" x="1080" width="1080" height="408" />
-                     </g>
-                  </svg>
+            <!-- Pacific view of world-dots.svg. Pins use x = 3 × (169 + east longitude),
+                 y = 3 × (78 − latitude). Only the label positions change on phones. -->
+            <svg viewBox="540 0 900 330" aria-hidden="true" focusable="false">
+               <g class="netmap-land">
+                  <image href="img/world-dots.svg" width="1080" height="408"/>
+                  <image href="img/world-dots.svg" x="1080" width="1080" height="408"/>
+               </g>
+               <g class="netmap-wide">
+                  <path d="M858.51 116.68 819 76 H792 M849.93 142.55 877 133 H900
+                           M848.79 166.40 817 193 H792 M818.05 229.96 847 253 H900"/>
+                  <path class="nd-pin" d="M1328.30 108.89 1280 157 V174"/>
+               </g>
+               <g class="netmap-narrow">
+                  <path d="M858.51 116.68 690 48 V0 M849.93 142.55 990 57 V0
+                           M848.79 166.40 735 245 V330 M818.05 229.96 1140 287 V330"/>
+                  <path class="nd-pin" d="M1328.30 108.89 1290 50 V0"/>
+               </g>
+               <circle cx="858.51" cy="116.68" r="5"/>
+               <circle cx="849.93" cy="142.55" r="5"/>
+               <circle cx="848.79" cy="166.40" r="5"/>
+               <circle cx="818.05" cy="229.96" r="5"/>
+               <circle class="nd-pin" cx="1328.30" cy="108.89" r="6"/>
+            </svg>
+            <ul aria-label="Universities" role="list">
+               <li class="school-nd">
+                  <img src="img/emblems/notre-dame.png" alt="" width="44" height="54" loading="lazy">
+                  University of Notre Dame
                </li>
-               <li class="netmap-place" data-lat="22.533" data-lon="113.931" data-city="Shenzhen">
-                  <span class="netmap-date"><time datetime="2022">2022</time>&ndash;<time datetime="2023">2023</time></span>
-                  <span class="netmap-emblem"><img src="img/emblems/shenzhen.png" alt="" width="80" height="80" loading="lazy" decoding="async"></span>
-                  <div class="netmap-text">
-                     <strong>Shenzhen University</strong>
-                     <span class="netmap-role">Research assistant</span>
-                     <span class="netmap-location">Shenzhen, China</span>
-                  </div>
-                  <a class="netmap-link" href="research.html#proj-mems">MEMS sensor denoising</a>
+               <li class="school-szu">
+                  <img src="img/emblems/shenzhen.png" alt="" width="80" height="80" loading="lazy">
+                  Shenzhen University
                </li>
-               <li class="netmap-place" data-lat="1.348" data-lon="103.683" data-city="Singapore">
-                  <span class="netmap-date"><time datetime="2022">2022</time></span>
-                  <span class="netmap-emblem"><img src="img/emblems/ntu.png" alt="" width="126" height="160" loading="lazy" decoding="async"></span>
-                  <div class="netmap-text">
-                     <strong>Nanyang Technological University</strong>
-                     <span class="netmap-role">Visiting student, LIFT Laboratory</span>
-                     <span class="netmap-location">Singapore</span>
-                  </div>
-                  <a class="netmap-link" href="research.html#proj-footbridge">Footbridge vibration control</a>
+               <li class="school-ntu">
+                  <img src="img/emblems/ntu.png" alt="" width="126" height="160" loading="lazy">
+                  Nanyang Technological University
                </li>
-               <li class="netmap-place" data-lat="39.108" data-lon="117.170" data-city="Tianjin">
-                  <span class="netmap-date"><time datetime="2019">2019</time>&ndash;<time datetime="2022">2022</time></span>
-                  <span class="netmap-emblem"><img src="img/emblems/tianjin.png" alt="" width="158" height="160" loading="lazy" decoding="async"></span>
-                  <div class="netmap-text">
-                     <strong>Tianjin University</strong>
-                     <span class="netmap-role">M.S. in Civil Engineering</span>
-                     <span class="netmap-location">Tianjin, China</span>
-                  </div>
-                  <a class="netmap-link" href="publication.html#pub-thesis">Master’s thesis</a>
+               <li class="school-tju">
+                  <img src="img/emblems/tianjin.png" alt="" width="158" height="160" loading="lazy">
+                  Tianjin University
                </li>
-               <li class="netmap-place" data-lat="30.484" data-lon="114.309" data-city="Wuhan">
-                  <span class="netmap-date"><time datetime="2015">2015</time>&ndash;<time datetime="2019">2019</time></span>
-                  <span class="netmap-emblem"><img src="img/emblems/hbut.png" alt="" width="160" height="160" loading="lazy" decoding="async"></span>
-                  <div class="netmap-text">
-                     <strong>Hubei University of Technology</strong>
-                     <span class="netmap-role">B.S. in Civil Engineering</span>
-                     <span class="netmap-location">Wuhan, China</span>
-                  </div>
+               <li class="school-hbut">
+                  <img src="img/emblems/hbut.png" alt="" width="160" height="160" loading="lazy">
+                  Hubei University of Technology
                </li>
-            </ol>
+            </ul>
          </div>
       </section>
 
@@ -402,8 +400,8 @@
    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
    <script src="js/w3data.js"></script>
    <script>w3IncludeHTML()</script>
-   <script src="js/main.js"></script>
-   <script src="js/netmap.js?v=netmap-3"></script>
+   <script src="js/main.js?v=photo-map-1"></script>
+   <script src="js/preview.js?v=1"></script>
    <script>
       $(document).ready(function() {
          $("li#home a").addClass("active").addClass("hvr-bubble-bottom");

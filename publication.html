@@ -32,7 +32,7 @@
    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
-   <link rel="stylesheet" href="css/main.css?v=framed-1">
+   <link rel="stylesheet" href="css/main.css?v=photo-map-1">
    <link rel="preload" as="image" href="img/banner-publications.jpg" fetchpriority="high">
 
    <script>
@@ -70,9 +70,9 @@
 
          <ul class="publications">
             <li id="pub-conditional-diffusion" class="publication-entry-with-cover">
-               <div class="publication-cover-wrap">
+               <button type="button" class="image-trigger publication-cover-wrap">
                   <img class="publication-cover" src="img/journals/aei-cover.jpg" width="120" height="160" loading="lazy" decoding="async" alt="Advanced Engineering Informatics journal cover">
-               </div>
+               </button>
                <div class="publication-citation">
                   <strong>Jichuan Tang</strong>, D. An, P. T. Brewick, C. Wang.
                   &ldquo;Using Conditional Diffusion Models for Data-Driven Ground Motion Identification of Structural Dynamic Systems Under Uncertainty.&rdquo;
@@ -86,9 +86,9 @@
                </div>
             </li>
             <li id="pub-deeponet" class="publication-entry-with-cover">
-               <div class="publication-cover-wrap">
+               <button type="button" class="image-trigger publication-cover-wrap">
                   <img class="publication-cover" src="img/journals/jcce-cover.png" width="195" height="252" loading="lazy" decoding="async" alt="ASCE Journal of Computing in Civil Engineering cover">
-               </div>
+               </button>
                <div class="publication-citation">
                   <strong>Jichuan Tang</strong>, R. G. McClarren, C. Sweet, P. T. Brewick.
                   &ldquo;A Full-field Extended Deep Operator Network as a Spatio-temporal Surrogate for Structural Dynamics.&rdquo;
@@ -111,9 +111,9 @@
             </li>
             -->
             <li id="pub-shaking-table" class="publication-entry-with-cover">
-               <div class="publication-cover-wrap">
+               <button type="button" class="image-trigger publication-cover-wrap">
                   <img class="publication-cover" src="img/journals/engineering-mechanics-cover.jpg" width="937" height="1254" loading="lazy" decoding="async" alt="Engineering Mechanics journal cover">
-               </div>
+               </button>
                <div class="publication-citation">
                   <strong>Jichuan Tang</strong>, N. Li, Z.-X. Li.
                   &ldquo;Underwater Shaking Table Time Delay Compensation and Control Optimization based on Reinforcement Learning.&rdquo;
@@ -126,9 +126,9 @@
                </div>
             </li>
             <li id="pub-rths" class="publication-entry-with-cover">
-               <div class="publication-cover-wrap">
+               <button type="button" class="image-trigger publication-cover-wrap">
                   <img class="publication-cover" src="img/journals/schm-cover.png" width="114" height="150" loading="lazy" decoding="async" alt="Structural Control and Health Monitoring cover">
-               </div>
+               </button>
                <div class="publication-citation">
                   N. Li, <strong>Jichuan Tang</strong>, Z.-X. Li, S. Gao.
                   &ldquo;Reinforcement Learning Control Method for Real-time Hybrid Simulation based on Deep Deterministic Policy Gradient Algorithm.&rdquo;
@@ -194,7 +194,8 @@
    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
    <script src="js/w3data.js"></script>
    <script>w3IncludeHTML()</script>
-   <script src="js/main.js"></script>
+   <script src="js/main.js?v=photo-map-1"></script>
+   <script src="js/preview.js?v=1"></script>
    <script>
       $(document).ready(function() {
          $("li#publication a").addClass("active").addClass("hvr-bubble-bottom");

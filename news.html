@@ -32,7 +32,7 @@
    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
-   <link rel="stylesheet" href="css/main.css?v=framed-1">
+   <link rel="stylesheet" href="css/main.css?v=photo-map-1">
    <link rel="preload" as="image" href="img/banner-news.jpg" fetchpriority="high">
 
    <script>
@@ -92,7 +92,7 @@
          gap: 10px;
          flex-wrap: wrap;
       }
-      .news-images a, .news-images img {
+      .news-images .image-trigger, .news-images img {
          display: block;
          flex: 0 0 auto;
       }
@@ -107,7 +107,7 @@
          background: #fff;
          transition: transform 0.3s ease, box-shadow 0.3s ease;
       }
-      .news-images a:hover img {
+      .news-images .image-trigger:hover img {
          transform: translateY(-2px);
          box-shadow: var(--shadow-md);
       }
@@ -123,7 +123,8 @@
             flex-direction: row;
             margin-top: 0.75rem;
          }
-         .news-images a {
+         .news-images .image-trigger {
+            width: auto;
             max-width: 100%;
          }
          .news-images img {
@@ -154,9 +155,9 @@
 
             <li class="news-entry has-thumbnail" id="news-emi-cvpr-2026">
                <div class="news-images">
-                  <a href="img/emi_2026_talk.jpg" target="_blank" rel="noopener noreferrer">
+                  <button type="button" class="image-trigger">
                      <img src="img/emi_2026_talk.jpg" alt="Giving the EMI 2026 talk at the University of Colorado Boulder" width="1024" height="683" loading="lazy">
-                  </a>
+                  </button>
                </div>
                <div class="news-body">
                   <div class="news-date">June 2026</div>
@@ -169,9 +170,9 @@
 
             <li class="news-entry has-thumbnail" id="news-candidacy">
                <div class="news-images">
-                  <a href="img/candidacy_2026.jpg" target="_blank" rel="noopener noreferrer">
+                  <button type="button" class="image-trigger">
                      <img src="img/candidacy_2026.jpg" alt="Title slide of Ph.D. candidacy presentation: Next-generation Surrogate Modeling Strategies for Complex Dynamical Systems" width="1920" height="1080" loading="lazy">
-                  </a>
+                  </button>
                </div>
                <div class="news-body">
                   <div class="news-date">May 2026</div>
@@ -182,9 +183,9 @@
 
             <li class="news-entry has-thumbnail" id="news-upr-sai">
                <div class="news-images">
-                  <a href="img/winter_school_2026_group.jpg" target="_blank" rel="noopener noreferrer">
+                  <button type="button" class="image-trigger">
                      <img src="img/winter_school_2026_group.jpg" alt="UPR–ND Winter School 2026 group photo" width="2048" height="1536" loading="lazy">
-                  </a>
+                  </button>
                </div>
                <div class="news-body">
                   <div class="news-date">January 2026</div>
@@ -195,9 +196,9 @@
 
             <li class="news-entry has-thumbnail" id="news-emi-2025">
                <div class="news-images">
-                  <a href="img/emi_2025_group.png" target="_blank" rel="noopener noreferrer">
+                  <button type="button" class="image-trigger">
                      <img src="img/emi_2025_group.png" alt="Group photograph at EMI 2025" width="1024" height="1536" loading="lazy">
-                  </a>
+                  </button>
                </div>
                <div class="news-body">
                   <div class="news-date">May 2025</div>
@@ -225,12 +226,12 @@
 
             <li class="news-entry has-thumbnail" id="news-szu">
                <div class="news-images">
-                  <a href="img/tunnel_train.jpg" target="_blank" rel="noopener noreferrer">
+                  <button type="button" class="image-trigger">
                      <img src="img/tunnel_train.jpg" alt="Metro Tunnel Intelligent Structural Diagnosis Vehicle developed at Shenzhen University" width="1280" height="720" loading="lazy">
-                  </a>
-                  <a href="img/sensor.jpg" target="_blank" rel="noopener noreferrer">
+                  </button>
+                  <button type="button" class="image-trigger">
                      <img src="img/sensor.jpg" alt="Wireless MEMS accelerometer modules used for structural health monitoring" width="582" height="363" loading="lazy">
-                  </a>
+                  </button>
                </div>
                <div class="news-body">
                   <div class="news-date">October 2022</div>
@@ -241,12 +242,12 @@
 
             <li class="news-entry has-thumbnail" id="news-tju-defense">
                <div class="news-images">
-                  <a href="img/tju_rths_setup.jpg" target="_blank" rel="noopener noreferrer">
+                  <button type="button" class="image-trigger">
                      <img src="img/tju_rths_setup.jpg" alt="Real-time hybrid simulation test setup at Tianjin University: underwater shaking table, SpeedGoat real-time target machine, controller rack, and MATLAB/Simulink host computer" width="1920" height="540" loading="lazy">
-                  </a>
-                  <a href="img/tju_rths_table.webp" target="_blank" rel="noopener noreferrer">
+                  </button>
+                  <button type="button" class="image-trigger">
                      <img src="img/tju_rths_table.webp" alt="Underwater shaking table: horizontal and vertical actuators, sensors on each actuator, and accelerometer layout on the table" width="1280" height="900" loading="lazy">
-                  </a>
+                  </button>
                </div>
                <div class="news-body">
                   <div class="news-date">June 2022</div>
@@ -277,7 +278,8 @@
    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
    <script src="js/w3data.js"></script>
    <script>w3IncludeHTML()</script>
-   <script src="js/main.js"></script>
+   <script src="js/main.js?v=photo-map-1"></script>
+   <script src="js/preview.js?v=1"></script>
    <script>
       $(document).ready(function() {
          $("li#news a").addClass("active").addClass("hvr-bubble-bottom");

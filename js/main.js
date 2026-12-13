@@ -165,7 +165,7 @@ $(document).ready(function() {
       tag(el, 'reveal');
     });
     document.querySelectorAll(
-      '.priority-cards, .news-cards, .netmap-places, .news-images'
+      '.priority-cards, .news-cards, .news-images'
     ).forEach(function(el) {
       tag(el, 'reveal-stagger');
     });
@@ -178,3 +178,35 @@ $(document).ready(function() {
     document.addEventListener('DOMContentLoaded', setupReveal);
   }
 })();
+
+// Keep each mobile gallery aligned with its current title and position marker.
+document.querySelectorAll('.priority-cards').forEach(row => {
+  const group = row.parentElement;
+  const items = Array.from(row.children);
+  const label = row.classList.contains('hardware') ? 'hardware photo' : 'research method';
+  const dots = document.createElement('div');
+  dots.className = 'priority-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  items.forEach(() => dots.append(document.createElement('span')));
+  group.append(dots);
+
+  const current = () => Math.round(row.scrollLeft / row.clientWidth);
+  function update() {
+    const index = current();
+    Array.from(dots.children).forEach((dot, i) => dot.classList.toggle('is-current', i === index));
+  }
+  row.addEventListener('scroll', update, { passive: true });
+  update();
+
+  for (const direction of [-1, 1]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'priority-step ' + (direction === 1 ? 'next' : 'prev');
+    button.setAttribute('aria-label', (direction === 1 ? 'Next ' : 'Previous ') + label);
+    button.addEventListener('click', () => {
+      const index = (current() + direction + items.length) % items.length;
+      row.scrollTo({ left: index * row.clientWidth });
+    });
+    group.append(button);
+  }
+});

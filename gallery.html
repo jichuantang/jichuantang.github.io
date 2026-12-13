@@ -32,7 +32,7 @@
    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
-   <link rel="stylesheet" href="css/main.css?v=framed-1">
+   <link rel="stylesheet" href="css/main.css?v=photo-map-1">
    <link rel="preload" as="image" href="img/banner-gallery.jpg" fetchpriority="high">
 
    <script>
@@ -52,48 +52,48 @@
 
       <section class="section-card" aria-labelledby="gallery-title">
          <h1 id="gallery-title">Gallery</h1>
-         <p class="gallery-intro">Selected images and moments from conference talks and academic activities. Click any image to view it full size.</p>
+         <p class="gallery-intro">Selected images and moments from conference talks and academic activities. Select a photo to enlarge it.</p>
 
          <div class="gallery-grid">
             <figure class="gallery-card" id="gallery-cose-horizons-2026">
-               <a href="img/cose_horizons_2026_title.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photograph of Jichuan Tang presenting at the CoSE Research Horizons Symposium">
+               <button type="button" class="image-trigger">
                   <img src="img/cose_horizons_2026_title.jpg" alt="Jichuan Tang at the podium beside the title slide of his talk on conditional diffusion models for data-driven ground motion identification" width="1600" height="1200" loading="lazy" decoding="async">
-               </a>
+               </button>
                <figcaption>Presenting conditional diffusion models for ground motion identification at the CoSE Research Horizons Symposium, University of Notre Dame, December 2026.</figcaption>
             </figure>
 
             <figure class="gallery-card" id="gallery-cose-horizons-2026-talk">
-               <a href="img/cose_horizons_2026_talk.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photograph of Jichuan Tang discussing physics-based modeling at the CoSE Research Horizons Symposium">
+               <button type="button" class="image-trigger">
                   <img src="img/cose_horizons_2026_talk.jpg" alt="Jichuan Tang presenting a slide on physics-based modeling and structural health monitoring of bridges, ships, and aircraft" width="1600" height="1200" loading="lazy" decoding="async">
-               </a>
+               </button>
                <figcaption>Discussing physics-based modeling and structural health monitoring of bridges, ships, and aircraft at the CoSE Research Horizons Symposium.</figcaption>
             </figure>
 
             <figure class="gallery-card" id="gallery-siam-great-lakes-2026">
-               <a href="img/siam_great_lakes_2026_presentation.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photograph of Jichuan Tang presenting at the SIAM Great Lakes meeting">
+               <button type="button" class="image-trigger">
                   <img src="img/siam_great_lakes_2026_presentation.jpg" alt="Jichuan Tang giving a contributed talk at the SIAM Great Lakes Section Annual Meeting at Purdue University" width="1276" height="958" loading="lazy" decoding="async">
-               </a>
+               </button>
                <figcaption>Giving a contributed talk at the SIAM Great Lakes Section Annual Meeting, Purdue University, September 2026.</figcaption>
             </figure>
 
             <figure class="gallery-card" id="gallery-emi-cvpr-2026">
-               <a href="img/emi_2026_intro.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photograph of the EMI 2026 presentation">
+               <button type="button" class="image-trigger">
                   <img src="img/emi_2026_intro.jpg" alt="Jichuan Tang presenting introductory slides at EMI 2026" width="1024" height="683" loading="lazy" decoding="async">
-               </a>
+               </button>
                <figcaption>Introducing the operator-learning framework at EMI 2026 in Boulder, Colorado.</figcaption>
             </figure>
 
             <figure class="gallery-card">
-               <a href="img/cvpr_2026.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size CVPR 2026 photograph">
+               <button type="button" class="image-trigger">
                   <img class="gallery-photo-contain" src="img/cvpr_2026.jpg" alt="Jichuan Tang at the CVPR 2026 conference sign in Denver" width="1600" height="886" loading="lazy" decoding="async">
-               </a>
+               </button>
                <figcaption>Attending CVPR 2026 in Denver, Colorado.</figcaption>
             </figure>
 
             <figure class="gallery-card" id="gallery-emi-2025">
-               <a href="img/emi_2025_presentation.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photograph of the EMI 2025 presentation">
+               <button type="button" class="image-trigger">
                   <img src="img/emi_2025_presentation.jpg" alt="Jichuan Tang presenting at EMI 2025" width="1824" height="1280" loading="lazy" decoding="async">
-               </a>
+               </button>
                <figcaption>Presenting spatio-temporal surrogate modeling research at EMI 2025 in Anaheim, California.</figcaption>
             </figure>
          </div>
@@ -110,7 +110,8 @@
    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
    <script src="js/w3data.js"></script>
    <script>w3IncludeHTML()</script>
-   <script src="js/main.js"></script>
+   <script src="js/main.js?v=photo-map-1"></script>
+   <script src="js/preview.js?v=1"></script>
    <script>
       $(document).ready(function() {
          $("li#gallery a").addClass("active").addClass("hvr-bubble-bottom");

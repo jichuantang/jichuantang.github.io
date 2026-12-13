@@ -32,7 +32,7 @@
    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
-   <link rel="stylesheet" href="css/main.css?v=project-index-1">
+   <link rel="stylesheet" href="css/main.css?v=photo-map-1">
    <link rel="preload" as="image" href="img/banner-research.jpg" fetchpriority="high">
 
    <script>
@@ -101,16 +101,16 @@
                   <ul class="project-links">
                      <li><a href="https://doi.org/10.1016/j.aei.2026.105330" target="_blank" rel="noopener noreferrer">Journal paper</a></li>
                      <li><a href="files/InvSHMDiff-poster.pdf" target="_blank" rel="noopener noreferrer">Poster (PDF)</a></li>
-                     <li><a href="img/invshmdiff-method.png?v=2" target="_blank" rel="noopener noreferrer">Method diagram</a></li>
+                     <li><a href="img/invshmdiff-method.png?v=2">Method diagram</a></li>
                   </ul>
                </div>
 
-               <!-- Same clickable-poster presentation as the full-field Extended DeepONet study -->
+               <!-- The image opens in place. The PDF remains available in the project links. -->
                <figure class="project-figure">
-                  <a class="project-figure-link" href="files/InvSHMDiff-poster.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the full InvSHMDiff research poster as a PDF">
+                  <button type="button" class="image-trigger">
                      <img src="img/invshmdiff-poster.webp?v=2" alt="InvSHMDiff research poster presenting conditional diffusion for ground motion identification, sensor loss, noise robustness, uncertainty and virtual sensing" width="3240" height="2160" loading="lazy">
-                  </a>
-                  <figcaption>InvSHMDiff research poster. Select the image to read the full-resolution PDF.</figcaption>
+                  </button>
+                  <figcaption>InvSHMDiff research poster.</figcaption>
                </figure>
             </article>
 
@@ -140,15 +140,15 @@
                   </p>
                   <ul class="project-links">
                      <li><a href="https://arxiv.org/abs/2506.11761" target="_blank" rel="noopener noreferrer">arXiv preprint</a></li>
-                     <li><a href="img/upr_sai_poster.png" target="_blank" rel="noopener noreferrer">Bridge research poster</a></li>
+                     <li><a href="img/upr_sai_poster.png">Bridge research poster</a></li>
                   </ul>
                </div>
 
                <!-- Poster presented at the UPR–ND Winter School for Scientific AI -->
                <figure class="project-figure">
-                  <a class="project-figure-link" href="img/upr_sai_poster.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size research poster">
+                  <button type="button" class="image-trigger">
                      <img src="img/upr_sai_poster.png" alt="Research poster presenting the full-field Extended DeepONet for cable-stayed bridge dynamics" width="4398" height="3299" loading="lazy">
-                  </a>
+                  </button>
                   <figcaption>Research poster presenting the full-field Extended DeepONet and its cable-stayed bridge application.</figcaption>
                </figure>
             </article>
@@ -183,7 +183,9 @@
                </div>
 
                <figure class="project-figure">
-                  <img src="img/deeponet.png" alt="DeepONet architecture for multi-fidelity shock-response surrogate" width="393" height="267" loading="lazy">
+                  <button type="button" class="image-trigger">
+                     <img src="img/deeponet.png" alt="DeepONet architecture for multi-fidelity shock-response surrogate" width="393" height="267" loading="lazy">
+                  </button>
                   <figcaption>DeepONet residual model for multi-fidelity shock prediction.</figcaption>
                </figure>
                <!-- Auxiliary GRU figure preserved for later use:
@@ -219,7 +221,9 @@
                </div>
 
                <figure class="project-figure">
-                  <img src="img/mems.jpg" alt="MEMS accelerometer module used in the wireless sensing study" width="582" height="363" loading="lazy">
+                  <button type="button" class="image-trigger">
+                     <img src="img/mems.jpg" alt="MEMS accelerometer module used in the wireless sensing study" width="582" height="363" loading="lazy">
+                  </button>
                   <figcaption>MEMS accelerometer module used in the GAN-based denoising study.</figcaption>
                </figure>
                <!-- Companion field-deployment figure available:
@@ -250,12 +254,14 @@
                      bridges.
                   </p>
                   <ul class="project-links">
-                     <li><a href="img/bridge_rl_control.png" target="_blank" rel="noopener noreferrer">Control diagram</a></li>
+                     <li><a href="img/bridge_rl_control.png">Control diagram</a></li>
                   </ul>
                </div>
 
                <figure class="project-figure">
-                  <img src="img/bridge_rl_control.png" alt="Reinforcement-learning vibration-control scheme for a pedestrian footbridge with semi-active TMD" width="643" height="531" loading="lazy">
+                  <button type="button" class="image-trigger">
+                     <img src="img/bridge_rl_control.png" alt="Reinforcement-learning vibration-control scheme for a pedestrian footbridge with semi-active TMD" width="643" height="531" loading="lazy">
+                  </button>
                   <figcaption>RL-based vibration-control loop for the bridge–pedestrian–STMD system.</figcaption>
                </figure>
             </article>
@@ -293,16 +299,16 @@
 
                <div class="project-figure project-figure-stack" role="group" aria-label="Real-time hybrid simulation system and control architecture">
                   <figure class="project-figure-item">
-                     <a class="project-figure-link" href="img/tju_rths_setup.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size underwater shaking-table RTHS setup image">
+                     <button type="button" class="image-trigger">
                         <img src="img/tju_rths_setup.jpg" alt="Underwater shaking-table test facility and real-time control hardware" width="1783" height="562" loading="lazy">
-                     </a>
+                     </button>
                      <figcaption>Underwater shaking-table facility and real-time control system.</figcaption>
                   </figure>
 
                   <figure class="project-figure-item">
-                     <a class="project-figure-link" href="img/rl_rths.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size DDPG and feedforward control architecture">
+                     <button type="button" class="image-trigger">
                         <img src="img/rl_rths.jpg" alt="DDPG-with-feedforward controller for real-time hybrid simulation" width="1667" height="579" loading="lazy">
-                     </a>
+                     </button>
                      <figcaption>DDPG + feedforward control architecture for the RTHS transfer system.</figcaption>
                   </figure>
                </div>
@@ -324,7 +330,8 @@
    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
    <script src="js/w3data.js"></script>
    <script>w3IncludeHTML()</script>
-   <script src="js/main.js"></script>
+   <script src="js/main.js?v=photo-map-1"></script>
+   <script src="js/preview.js?v=1"></script>
    <script>
       $(document).ready(function() {
          $("li#research a").addClass("active").addClass("hvr-bubble-bottom");
