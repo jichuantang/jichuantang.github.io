@@ -104,7 +104,7 @@
    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.2/css/academicons.min.css">
 
-   <link rel="stylesheet" href="css/main.css?v=profile-3">
+   <link rel="stylesheet" href="css/main.css?v=research-cv-1">
    <link rel="preload" as="image" href="img/nd-campus-panorama.png" fetchpriority="high">
 
    <!-- Apply saved theme before paint to prevent flash -->
@@ -123,7 +123,7 @@
    <main id="main" tabindex="-1">
    <div id="main-container" class="container">
 
-      <!-- Profile and research overview -->
+      <!-- ===== Wang-style sidebar (info-dense) + main (about prose) ===== -->
       <section class="section-card" aria-labelledby="bio-h">
          <div class="row hero-split">
             <aside class="col-sm-5 col-md-4 about-sidebar" aria-label="Researcher profile">
@@ -134,7 +134,7 @@
                   Civil Engineering<br>
                   <span class="muted">University of Notre Dame</span>
                </p>
-               <p class="sidebar-fields"><strong>Scientific Machine Learning<br>Structural Dynamics</strong></p>
+               <p class="muted"><strong>Scientific Machine Learning · Structural Dynamics</strong></p>
 
                <p class="sidebar-office">
                   <strong>Office:</strong> 155 Fitzpatrick Hall<br>
@@ -158,15 +158,12 @@
             <div class="col-sm-7 col-md-8 hero-main">
                <h2 id="bio-h" class="hero-h">About</h2>
                <p class="lede">
-                  I am a Ph.D. candidate in Civil Engineering at the University of Notre Dame, working with Prof.&nbsp;<a href="https://engineering.nd.edu/faculty/patrick-brewick/">Patrick Brewick</a>.
-                  I develop <strong>scientific machine learning methods for modeling, inference, and control of complex dynamical systems</strong>, with applications to <strong>civil, mechanical, aerospace, and marine structures</strong>.
+                  I am a Ph.D. candidate in Civil Engineering at the University of Notre Dame, working with Prof. <a href="https://engineering.nd.edu/faculty/patrick-brewick/">Patrick Brewick</a> in the <a href="https://www.brewicklab.org/">Brewick Group</a>.
                </p>
-
-               <p class="research-question">What can we learn about a physical system when measurements are sparse and high-fidelity simulations are expensive?</p>
-
-               <p>Given a ground motion record, I use <a href="research.html#proj-deeponet">neural operators</a> to predict a bridge’s response across space and time. For the inverse problem, I use <a href="research.html#proj-invshmdiff">diffusion models</a> to reconstruct the ground motion from vibration measurements at a few locations and quantify the uncertainty in that estimate.</p>
-
-               <p>I use reinforcement learning to select training simulations for models of fluid flow and to <a href="research.html#proj-footbridge">control footbridge vibrations</a>. I have also calibrated wireless accelerometers and used test data from an underwater shaking table to build a <a href="research.html#proj-rths">digital twin</a> for training and evaluating controllers.</p>
+               <p>My research develops <strong>scientific machine learning methods for modeling, inference, and control of complex dynamical systems</strong>, with applications to <strong>civil, mechanical, aerospace, and marine structures</strong>. I am particularly interested in neural and solution operators, generative models for inverse problems, reinforcement learning, and uncertainty-aware learning.</p>
+               <p>My work integrates <strong>structural dynamics, scientific machine learning, and computational mechanics</strong>, with the broader goal of developing reliable and data-efficient methods for physical systems where high-fidelity simulation is expensive and measurements are sparse, noisy, or incomplete. I also work with wireless sensing, real-time hybrid simulation, and structural experiments to connect computational methods with measured physical systems.</p>
+               <!-- Keep prior experience visible while excluding this paragraph from Google snippets. -->
+               <p><span data-nosnippet>I earned my M.S. in Civil Engineering from Tianjin University in 2022, including a research visit to the <a href="https://www.yfulift.org/">LIFT Laboratory</a> at Nanyang Technological University. Before Notre Dame, I was a research assistant at the Institute of Urban Smart Transportation and Safety Maintenance at Shenzhen University.</span></p>
 
                <!-- Research vision diagram (user-supplied): three pillars
                     (structural dynamics, scientific ML, wireless SHM)
@@ -386,7 +383,7 @@
                   <span class="netmap-emblem"><img src="img/emblems/ntu.png" alt="" width="126" height="160" loading="lazy" decoding="async"></span>
                   <div class="netmap-text">
                      <strong>Nanyang Technological University</strong>
-                     <span class="netmap-role">Visiting student, <a href="https://www.yfulift.org/">LIFT Laboratory</a></span>
+                     <span class="netmap-role">Visiting student, LIFT Laboratory</span>
                      <span class="netmap-location">Singapore</span>
                   </div>
                   <a class="netmap-link" href="research.html#proj-footbridge">Footbridge vibration control</a>
