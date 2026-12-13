@@ -762,6 +762,7 @@ cite {
   justify-content: center;
   width: var(--seal);
   height: var(--seal);
+  overflow: hidden;
   border-radius: 50%;
   background: #fff;
 }
