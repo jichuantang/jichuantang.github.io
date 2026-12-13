@@ -22,10 +22,6 @@
   --bg: #ffffff;
   --focus-ring: 0 0 0 3px rgba(12, 35, 64, 0.30);
 
-  /* Card category accents — give each priority card a distinct top strip */
-  --tone-1: #0c2340;                   /* navy */
-  --tone-2: #1f6feb;                   /* mid blue */
-  --tone-3: #3aa1c9;                   /* teal-blue */
 
   /* Shadows — premium feel comes from large, very soft drop shadows
      rather than the small/dark ones cards usually default to. */
@@ -218,105 +214,78 @@ body {
 .priority-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 #main-container .priority-cards a {
   min-width: 0;
-  color: var(--heading);
-  font-weight: 600;
   padding: 0;
   border: 0;
-  text-decoration: none;
+  color: var(--heading);
+  font-weight: 600;
+  font-size: max(15px, 1.05rem);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
 }
 #main-container .priority-cards a:is(:hover, :focus-visible) { color: var(--link); }
-.priority-card { display: block; }
 .priority-img, .priority-frame {
   display: block;
-  position: relative;
+  aspect-ratio: 8 / 5;
+  margin-bottom: 0.75rem;
   overflow: hidden;
   border-radius: 8px;
-  background: var(--panel-tint);
-}
-.priority-img {
-  aspect-ratio: 5 / 3;
-  padding: 0.65rem;
-  background: #fff;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--tone-1);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-.priority-card:nth-child(2) .priority-img { border-top-color: var(--tone-2); }
-.priority-card:nth-child(3) .priority-img { border-top-color: var(--tone-3); }
+.priority-img { padding: clamp(6px, 0.8vw, 10px); }
+.priority-cards a:is(:hover, :focus-visible) :is(.priority-img, .priority-frame) {
+  border-color: var(--link);
+  box-shadow: var(--shadow-md);
+}
 .priority-img img, .priority-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
+.priority-frame.vehicle img { object-fit: cover; }
 .priority-title {
-  font-size: max(17px, 1.15rem);
+  margin: 0 !important;
+  font-size: max(16px, 1.13rem);
+  line-height: inherit;
   color: inherit;
-  margin: 0.7rem 0 0.3rem !important;
-}
-.priority-desc {
-  color: var(--text);
-  font-size: max(14px, 0.97rem);
-  line-height: 1.45;
-  margin: 0;
-  text-wrap: pretty;
 }
 .priority-heading {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
   color: var(--accent);
-  font-size: 1.3rem;
-  margin: 1.65rem 0 0.85rem !important;
+  font-size: 1.32rem;
+  margin: 2.15rem 0 1rem !important;
   scroll-margin-top: 5rem;
 }
 .priority-heading::after {
   content: "";
   height: 1px;
-  background: var(--border);
+  background: linear-gradient(to right, var(--border), var(--border-soft));
   flex: 1;
 }
-.priority-photo {
-  display: block;
-  font-size: max(15px, 1.02rem);
-  line-height: 1.35;
-  text-wrap: balance;
-}
-.priority-frame { aspect-ratio: 16 / 9; margin-bottom: 0.5rem; }
-.priority-frame img { object-fit: cover; }
-.applications .priority-photo { cursor: zoom-in; }
-.applications .priority-photo:nth-child(2) img { object-position: center 80%; }
-
-/* Show the hardware photograph in the upper-left panel of the test figure. */
-.table-photo img {
-  position: absolute;
-  width: 323%;
-  max-width: none;
-  height: auto;
-  left: -2%;
-  top: -5%;
-}
-
-/* Preserve the three groups on small screens without horizontal scrolling. */
+.applications-strip { margin: 0; }
+.applications-strip img { display: block; width: 100%; height: auto; }
 @media (max-width: 699px) {
   .priority-cards { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .priority-card, .priority-photo {
+  #main-container .priority-cards a {
     display: grid;
-    grid-template-columns: 34% minmax(0, 1fr);
-    gap: 0.2rem 0.95rem;
+    grid-template-columns: 41% minmax(0, 1fr);
+    gap: 1rem;
     align-items: center;
+    text-align: left;
   }
-  .priority-img { grid-row: span 2; padding: 0.25rem; aspect-ratio: 4 / 3; }
-  .priority-title { align-self: end; margin: 0 !important; }
-  .priority-desc { align-self: start; font-size: 0.91rem; }
-  .priority-frame { margin: 0; }
-}
-@media (max-width: 370px) {
-  .priority-card { display: block; }
-  .priority-img { aspect-ratio: 5 / 3; margin-bottom: 0.65rem; }
+  .priority-img, .priority-frame { margin-bottom: 0; }
+  .priority-img { padding: 0.25rem; }
+  .priority-heading { margin-top: 1.65rem !important; }
 }
 
 /* Sidebar contact list (under photo on home page) */
@@ -1106,15 +1075,9 @@ body[data-page="gallery"] #image-band {
   background-image: url("../img/banner-gallery.jpg");
   background-position: center 22%;
 }
-/* Keep both the peak and the wooden bridge in the CV header. */
 body[data-page="cv"] #image-band {
   background-image: url("../img/11.jpg");
-  background-position: center;
-  aspect-ratio: 2.2;
-  max-height: none;
-}
-@media (max-width: 767px) {
-  body[data-page="cv"] #image-band { aspect-ratio: 1500 / 956; }
+  background-position: center 52%;
 }
 .cv-intro {
   text-align: center;
@@ -2021,10 +1984,6 @@ dd {
   --panel: #1e293b;
   --panel-tint: #182232;        /* one notch darker than panel */
   --bg: #0f172a;                /* page background */
-  /* Card category accents stay distinct but slightly muted in dark mode */
-  --tone-1: #58a6ff;
-  --tone-2: #38bdf8;
-  --tone-3: #5eead4;
   /* Shadows are nearly invisible on dark; use very low-opacity black for depth */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.30);
